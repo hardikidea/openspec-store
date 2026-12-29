@@ -90,8 +90,8 @@ copy_skill() {
 }
 
 validate_skill_md() {
-  # returns 0 if all SKILL.md under $1 are valid
-  local root="$1" ok=1
+  # returns 0 if all SKILL.md under $1 are valid, non-zero on any invalid fixture
+  local root="$1" fail=0
   while IFS= read -r -d '' f; do
     if ! python3 - "$f" <<'PY'
 import sys, re
@@ -122,10 +122,10 @@ for mm in re.finditer(r"\[([^\]]*)\]\(([^)]+)\)", text):
         print(f"BROKEN link '{link}' in {p} -> {target} not found", file=sys.stderr); sys.exit(1)
 PY
     then
-      ok=0
+      fail=1
     fi
   done < <(find "$root" -name 'SKILL.md' -type f -print0)
-  return $ok
+  return $fail
 }
 
 # ---------------------------------------------------------------------------
