@@ -27,8 +27,9 @@ schema:
     - id: design
       artifact: specs/design.md
       budget_max_lines: 250
-      required_skills: []
-      entry_guard: "approved spec.md"
+      required_skills:
+        - ui-ux-pro-max   # mandated: design of UI/design pages requires ui-ux-pro-max
+      entry_guard: "approved spec.md; ui-ux-pro-max loaded (ask gate) when design targets UI/design pages"
       exit_guard: "design.md under 250 lines; scoped mutation tests written (red)"
     - id: apply
       artifact: artifacts/changes/<change-id>/
@@ -50,7 +51,7 @@ mutation_testing:
 lazy_skills:
   ui_ux_design_pages:
     skill: ui-ux-pro-max
-    condition: "design.md targets UI/design pages"
+    condition: "design.md targets UI/design pages (mandated for the design stage)"
     load_mode: lazy
     gate: ask
 
