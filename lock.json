@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "store": "openspec-store",
+  "synced_at": "2026-12-29T00:00:00Z",
+  "lock": {
+    "mattpocock": {
+      "repo": "https://github.com/mattpocock/skills.git",
+      "ref": "558baad362af1352fb24c7998d758ba15ed8d581",
+      "ref_type": "sha",
+      "source_path": "skills/engineering",
+      "target_path": "skills/mattpocock",
+      "strip_git": true
+    },
+    "scott-cc": {
+      "repo": "https://github.com/citadelgrad/scott-cc.git",
+      "ref": "566ab636ae43c3db78e92e74153c78eea45e2239",
+      "ref_type": "sha",
+      "source_path": "skills",
+      "target_path": "skills/scott-cc",
+      "strip_git": true
+    },
+    "superpowers": {
+      "repo": "https://github.com/obra/superpowers.git",
+      "ref": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "ref_type": "sha",
+      "source_path": "skills",
+      "target_path": "skills/superpowers",
+      "strip_git": true
+    },
+    "ui-ux-pro-max": {
+      "repo": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill.git",
+      "ref": "c5bf3c9af7498dd38ffc0cf74b3c244208d42ea6",
+      "ref_type": "sha",
+      "source_path": ["gallery", "preview"],
+      "target_path": "skills/ui-ux-pro-max",
+      "strip_git": true,
+      "note": "UI/design pages only"
+    },
+    "habit-hooks": {
+      "repo": "https://github.com/habit-hooks/habit-hooks.git",
+      "ref": "543db5536ed8be87fca5fe1eead09d6818b1e40d",
+      "ref_type": "sha",
+      "source_path": "skills",
+      "target_path": "skills/habit-hooks",
+      "strip_git": true
+    }
+  },
+  "integrity": {
+    "no_floating_refs": true,
+    "all_refs_sha": true,
+    "artifacts_dir_excluded": true
+  }
+}

@@ -1,0 +1,99 @@
+# openspec-store — Control Plane
+
+Canonical control plane for the hub-and-spoke OpenSpec workspace. This repo
+holds the rules, synced upstream skills, canonical specs, the OpenSpec schema,
+and the sync/promotion scripts. The execution plane (`app-repo`) projects
+`rules/`, `skills/`, and `schemas/mattpocock-flow/` from here as read-only.
+
+## Layout
+
+```
+openspec-store/
+├── rules/                 # governance rules (core.md)
+├── skills/                # synced upstream skills (pinned SHAs)
+│   ├── openspec/          # openspec-native skill (placeholder)
+│   ├── mattpocock/        # mattpocock/skills -> skills/engineering
+│   ├── scott-cc/          # citadelgrad/scott-cc -> skills
+│   ├── superpowers/       # obra/superpowers -> skills
+│   ├── ui-ux-pro-max/     # nextlevelbuilder/ui-ux-pro-max-skill (UI/design pages only)
+│   └── habit-hooks/       # habit-hooks/habit-hooks -> skills
+├── specs/                 # canonical proposal/spec/design artifacts
+├── schemas/
+│   └── mattpocock-flow/
+│       ├── schema.yaml    # proposal -> specs -> design -> apply
+│       └── templates/
+│           ├── proposal.md
+│           ├── spec.md
+│           └── design.md
+├── scripts/
+│   └── sync.sh            # bump upstream SHAs + validate SKILL.md fixtures
+├── manifest.yaml          # human-readable upstream manifest
+└── lock.json              # deterministic pinned SHAs (no floating refs)
+```
+
+## Upstream skills (pinned)
+
+| Skill | Upstream repo | Target | Pinned SHA |
+|-------|---------------|--------|------------|
+| mattpocock | https://github.com/mattpocock/skills.git | skills/mattpocock (from skills/engineering) | `558baad362af1352fb24c7998d758ba15ed8d581` |
+| scott-cc | https://github.com/citadelgrad/scott-cc.git | skills/scott-cc (from skills) | `566ab636ae43c3db78e92e74153c78eea45e2239` |
+| superpowers | https://github.com/obra/superpowers.git | skills/superpowers (from skills) | `522986dabe61efd8bee711a6ffe30df679cf6195` |
+| ui-ux-pro-max | https://github.com/nextlevelbuilder/ui-ux-pro-max-skill.git | skills/ui-ux-pro-max (UI/design pages only) | `c5bf3c9af7498dd38ffc0cf74b3c244208d42ea6` |
+| habit-hooks | https://github.com/habit-hooks/habit-hooks.git | skills/habit-hooks (from skills) | `543db5536ed8be87fca5fe1eead09d6818b1e40d` |
+
+All refs are full 40-char SHAs recorded in `lock.json` and `manifest.yaml`.
+There are no floating refs (branches/tags/HEAD) and no `artifacts/` directory
+in this control plane.
+
+## OpenSpec CLI
+
+The `openspec` CLI is used to validate/sync the schema and projections.
+
+Install (example):
+```bash
+# if published as a package
+npm install -g @openspec/cli   # or: pip install openspec-cli
+# version check
+openspec --version
+openspec schema validate schemas/mattpocock-flow/schema.yaml
+```
+
+> Note: `openspec` CLI install/version checks are environment-specific. If the
+> CLI is not on `PATH`, `scripts/sync.sh --check` still validates SKILL.md
+> frontmatter and relative links using only `python3` and `jq`.
+
+## scripts/sync.sh usage
+
+```bash
+# Re-project all skills at pinned SHAs and validate fixtures
+./scripts/sync.sh
+
+# Idempotent check mode (CI): exit non-zero on invalid SKILL.md fixtures
+# or broken relative links
+./scripts/sync.sh --check
+
+# Bump a skill to latest HEAD and rewrite manifest.yaml + lock.json
+./scripts/sync.sh --bump mattpocock
+
+# Best-effort repair of common frontmatter issues
+./scripts/sync.sh --fix
+```
+
+`--check` sets an implicit idempotency self-test: the skills tree must not
+change during validation, and the command must exit 0 when all fixtures are
+valid.
+
+## Rules
+
+See `rules/core.md`: minimal vertical slices, TDD, mutation testing only on
+`design.md` targets, habit-hooks coaching priority, no unapproved snoozes,
+strict budgets (`proposal.md` < 150 lines, `design.md` < 250 lines), lazy
+skill gating, and no edits inside projected paths.
+
+## Promotion flow
+
+Changes to rules/skills/schemas originate here:
+1. Edit in `openspec-store`, commit on a feature branch.
+2. `app-repo/scripts/promote.sh` copies only approved `specs/` or `rules/`
+   deltas to a branch/PR in `openspec-store` (never `artifacts/`).
+3. Merge → `app-repo/scripts/sync.sh` re-projects from `store_ref`.
