@@ -92,7 +92,7 @@ skill gating, and no edits inside projected paths.
 
 ## One-click destination setup
 
-Configure any destination repo (e.g. `app-repo`) from this control plane:
+Configure any destination repo (e.g. `opsx-sample-store-repo`) from this control plane:
 
 ```bash
 ./scripts/init-destination.sh <dest-repo-path> [store-ref-sha]
@@ -112,6 +112,6 @@ Result: all five skills mapped (mattpocock, scott-cc, superpowers, ui-ux-pro-max
 
 Changes to rules/skills/schemas originate here:
 1. Edit in `openspec-store`, commit on a feature branch.
-2. `app-repo/scripts/promote.sh` copies only approved `specs/` or `rules/`
+2. `opsx-sample-store-repo/scripts/promote.sh` copies only approved `specs/` or `rules/`
    deltas to a branch/PR in `openspec-store` (never `artifacts/`).
-3. Merge → `app-repo/scripts/sync.sh` re-projects from `store_ref`.
+3. Merge → `opsx-sample-store-repo/scripts/sync.sh` re-projects from `store_ref`.

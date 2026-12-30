@@ -13,15 +13,15 @@ STORE_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 [ -d "$DEST/.git" ] || { echo "error: $DEST is not a git repo" >&2; exit 1; }
 
 # 2. Re-project read-only artifacts from openspec-store@store_ref into destination
-#    Uses app-repo/scripts/sync.sh with OPENSPEC_SYNC=1; requires store_repo configured.
+#    Uses opsx-sample-store-repo/scripts/sync.sh with OPENSPEC_SYNC=1; requires store_repo configured.
 DEST_REL="$(cd "$DEST" && pwd)"
-APP_REPO_SCRIPT="$STORE_ROOT/../app-repo/scripts/sync.sh"
+APP_REPO_SCRIPT="$STORE_ROOT/../opsx-sample-store-repo/scripts/sync.sh"
 if [ -x "$APP_REPO_SCRIPT" ]; then
   OPENSPEC_SYNC=1 bash "$APP_REPO_SCRIPT" \
     --store-ref "$STORE_REF" \
     --store-repo "$STORE_URL" || true
 else
-  echo "warn: app-repo/scripts/sync.sh not found; skipping projected re-projection" >&2
+  echo "warn: opsx-sample-store-repo/scripts/sync.sh not found; skipping projected re-projection" >&2
 fi
 
 # 3. Symlink every skill from openspec-store/skills/ to destination .opencode/skills
