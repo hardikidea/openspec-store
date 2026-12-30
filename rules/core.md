@@ -93,6 +93,10 @@ Skills are loaded lazily, never up front:
   writing or reviewing React component or hook tests (test harness, boundaries,
   concise bodies, BDD setup, axe-core accessibility tests). It is lazy-loaded
   and `ask`-gated — never loaded up front.
+- Agent coding standards: `agent-coding-standards` is **mandated for the
+  `apply` stage** whenever implementation code is written or changed (golden
+  principles, before-change checks, while-writing standards, done-checks). It
+  is lazy-loaded and `ask`-gated — never loaded up front.
 - Coaching/review: `habit-hooks` then a fresh `habit-hooks-review` sub-agent in
   `apply`.
 - Cross-cutting review skills (`scott-cc/*`, `superpowers/*`) are `ask`-gated.
