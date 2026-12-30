@@ -3,7 +3,7 @@
 Canonical control plane for the hub-and-spoke OpenSpec workspace. This repo
 holds the rules, synced upstream skills, canonical specs, the OpenSpec schema,
 and the sync/promotion scripts. The execution plane (`app-repo`) projects
-`rules/`, `skills/`, and `schemas/mattpocock-flow/` from here as read-only.
+`rules/`, `skills/`, and `schemas/openspec-flux/` from here as read-only.
 
 ## Layout
 
@@ -19,7 +19,7 @@ openspec-store/
 │   └── habit-hooks/       # habit-hooks/habit-hooks -> skills
 ├── specs/                 # canonical proposal/spec/design artifacts
 ├── schemas/
-│   └── mattpocock-flow/
+│   └── openspec-flux/
 │       ├── schema.yaml    # proposal -> specs -> design -> apply
 │       └── templates/
 │           ├── proposal.md
@@ -55,7 +55,7 @@ Install (example):
 npm install -g @openspec/cli   # or: pip install openspec-cli
 # version check
 openspec --version
-openspec schema validate schemas/mattpocock-flow/schema.yaml
+openspec schema validate schemas/openspec-flux/schema.yaml
 ```
 
 > Note: `openspec` CLI install/version checks are environment-specific. If the
