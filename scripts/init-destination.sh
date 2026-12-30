@@ -26,12 +26,25 @@ fi
 
 # 3. Symlink every skill from openspec-store/skills/ to destination .opencode/skills
 #    Uses relative symlinks so they work when DEST is a sibling of STORE_ROOT.
+#    If a skill path already exists as a real directory/file (not a symlink),
+#    remove it first so the symlink replaces it cleanly.
 mkdir -p "$DEST/.opencode/skills" "$DEST/.claude/skills" "$DEST/.codex/skills"
 for skill in "$STORE_ROOT/skills"/*/; do
   name="$(basename "$skill")"
-  ln -sfn "../../../openspec-store/skills/$name" "$DEST/.opencode/skills/$name"
-  ln -sfn "../../../openspec-store/skills/$name" "$DEST/.claude/skills/$name"
-  ln -sfn "../../../openspec-store/skills/$name" "$DEST/.codex/skills/$name"
+  for target_dir in "$DEST/.opencode/skills" "$DEST/.claude/skills" "$DEST/.codex/skills"; do
+    link="$target_dir/$name"
+    # Remove existing non-symlink (or wrong symlink) before creating
+    if [[ -L "$link" ]]; then
+      current="$(readlink "$link")"
+      if [[ "$current" == "../../../openspec-store/skills/$name" ]]; then
+        continue  # already correct
+      fi
+      rm "$link"
+    elif [[ -e "$link" ]]; then
+      rm -rf "$link"
+    fi
+    ln -sfn "../../../openspec-store/skills/$name" "$link"
+  done
   echo "symlinked skill: $name -> .opencode/skills, .claude/skills, .codex/skills"
 done
 
