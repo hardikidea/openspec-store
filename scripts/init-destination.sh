@@ -1,0 +1,49 @@
+#!/usr/bin/env bash
+# init-destination.sh — one-click: configure a destination repo from openspec-store
+# Maps every skill in openspec-store/skills/ to the destination as a read-only symlink/projection.
+# Usage: ./scripts/init-destination.sh <dest-repo-path> [store-ref-sha]
+set -euo pipefail
+
+DEST="${1:?destination repo path required}"
+STORE_REF="${2:-c840041c7c023a691bc05e5fdba40438d56bf8e7}"
+STORE_URL="$(git remote get-url origin)"
+STORE_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+
+# 1. Validate destination is a git repo
+[ -d "$DEST/.git" ] || { echo "error: $DEST is not a git repo" >&2; exit 1; }
+
+# 2. Re-project read-only artifacts from openspec-store@store_ref
+OPENSPEC_SYNC=1 bash "$STORE_ROOT/app-repo/scripts/sync.sh" \
+  --store-ref "$STORE_REF" \
+  --store-repo "$STORE_URL" || true
+
+# 3. Symlink every skill from openspec-store/skills/ to destination .opencode/skills
+mkdir -p "$DEST/.opencode/skills"
+for skill in "$STORE_ROOT/skills"/*/; do
+  name="$(basename "$skill")"
+  ln -sfn "$skill" "$DEST/.opencode/skills/$name"
+  echo "symlinked skill: $name -> $DEST/.opencode/skills/$name"
+done
+
+# 4. Copy commands (read-only projection)
+mkdir -p "$DEST/.opencode/commands"
+cp -r "$STORE_ROOT/.opencode/commands/"* "$DEST/.opencode/commands/" 2>/dev/null || true
+
+# 5. Copy schemas/openspec-flux
+mkdir -p "$DEST/openspec/schemas/openspec-flux"
+cp -r "$STORE_ROOT/schemas/openspec-flux/"* "$DEST/openspec/schemas/openspec-flux/" 2>/dev/null || true
+
+# 6. Install pre-commit guard (blocks projected-path edits unless OPENSPEC_SYNC=1)
+ln -sfn ../../.githooks/pre-commit "$DEST/.git/hooks/pre-commit"
+chmod +x "$DEST/.git/hooks/pre-commit"
+
+# 7. Install deps and verify
+cd "$DEST"
+npm install
+npm test
+bin/openspec --version
+
+echo ""
+echo "Skills mapped: $(ls "$DEST/.opencode/skills" | tr '\n' ' ')"
+echo "Destination $DEST configured from openspec-store@$STORE_REF"
+echo "Start: /opsx-flux-explorer"
