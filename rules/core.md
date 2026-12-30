@@ -85,6 +85,10 @@ Skills are loaded lazily, never up front:
 - Screen architecture: `architecture` (View / ViewModel / Model) is **mandated
   for the `design` stage** when a `design.md` introduces a new screen, page, or
   component. It is lazy-loaded and `ask`-gated — never loaded up front.
+- Frontend testing: `react-testing` is **mandated for the `apply` stage** when
+  writing or reviewing React component or hook tests (test harness, boundaries,
+  concise bodies, BDD setup, axe-core accessibility tests). It is lazy-loaded
+  and `ask`-gated — never loaded up front.
 - Coaching/review: `habit-hooks` then a fresh `habit-hooks-review` sub-agent in
   `apply`.
 - Cross-cutting review skills (`scott-cc/*`, `superpowers/*`) are `ask`-gated.
