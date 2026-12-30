@@ -90,6 +90,24 @@ See `rules/core.md`: minimal vertical slices, TDD, mutation testing only on
 strict budgets (`proposal.md` < 150 lines, `design.md` < 250 lines), lazy
 skill gating, and no edits inside projected paths.
 
+## One-click destination setup
+
+Configure any destination repo (e.g. `app-repo`) from this control plane:
+
+```bash
+./scripts/init-destination.sh <dest-repo-path> [store-ref-sha]
+```
+
+What it does:
+1. Re-projects read-only artifacts from `openspec-store@store_ref`
+2. Symlinks every skill in `skills/` to `dest/.opencode/skills/`
+3. Copies `.opencode/commands/` (opsx-flux slash commands) to destination
+4. Copies `schemas/openspec-flux/` to destination
+5. Installs pre-commit guard (blocks projected-path edits unless `OPENSPEC_SYNC=1`)
+6. Runs `npm install`, `npm test`, `bin/openspec --version`
+
+Result: all five skills mapped (mattpocock, scott-cc, superpowers, ui-ux-pro-max, habit-hooks) and ready to run `/opsx-flux-explorer`.
+
 ## Promotion flow
 
 Changes to rules/skills/schemas originate here:
