@@ -25,12 +25,14 @@ else
 fi
 
 # 3. Symlink every skill from openspec-store/skills/ to destination .opencode/skills
-mkdir -p "$DEST/.opencode/skills"
+#    Uses relative symlinks so they work when DEST is a sibling of STORE_ROOT.
+mkdir -p "$DEST/.opencode/skills" "$DEST/.claude/skills" "$DEST/.codex/skills"
 for skill in "$STORE_ROOT/skills"/*/; do
   name="$(basename "$skill")"
-  # Use relative symlink from destination perspective when possible
-  ln -sfn "$skill" "$DEST/.opencode/skills/$name"
-  echo "symlinked skill: $name -> $DEST/.opencode/skills/$name"
+  ln -sfn "../../../openspec-store/skills/$name" "$DEST/.opencode/skills/$name"
+  ln -sfn "../../../openspec-store/skills/$name" "$DEST/.claude/skills/$name"
+  ln -sfn "../../../openspec-store/skills/$name" "$DEST/.codex/skills/$name"
+  echo "symlinked skill: $name -> .opencode/skills, .claude/skills, .codex/skills"
 done
 
 # 4. Copy commands (read-only projection)
