@@ -1,6 +1,6 @@
 ---
 name: make-the-change-easy
-description: Finds refactorings that make proposed work easier.
+description: Use when finding refactorings that make proposed work easier before implementing.
 ---
 
 # Make the Change Easy, Then Make the Easy Change
