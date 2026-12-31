@@ -1,6 +1,6 @@
 ---
 name: nullables
-description: Writes tests without mocks using Nullables. Use when writing tests, especially testing code with external I/O (HTTP, files, databases, clocks, random numbers), designing infrastructure wrappers or replacing mocking libraries.
+description: Use when writing tests without mocks using Nullables, especially testing code with external I/O (HTTP, files, databases, clocks, random numbers).
 ---
 
 # Nullables: Testing Without Mocks
