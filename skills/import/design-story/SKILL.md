@@ -1,6 +1,6 @@
 ---
 name: design-story
-description: Creates a design for a story.
+description: Use when creating a design for a story, covering technical requirements, data, auth, observability, and rollback.
 ---
 
 ## Step 1: Ensure Technical Requirements are understood
