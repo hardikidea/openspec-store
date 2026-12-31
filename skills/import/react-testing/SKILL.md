@@ -12,6 +12,12 @@ metadata:
 
 Apply the repo's React testing conventions to every component and hook test. One behavior per test, assert behavior not layout, keep bodies concise.
 
+## Workflow
+
+1. Render the component or hook via `util/tests` (`render()` with `appConfig` or `route` as needed).
+2. Write one focused test per behavior, asserting on DOM presence/state rather than layout.
+3. Add separate `await assert.accessible()` checks for default page renders and distinct UI states.
+
 ## Test harness
 
 - Import `assert`, Vitest suite and lifecycle functions, `render`, and hook helpers through `util/tests`.

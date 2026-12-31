@@ -12,6 +12,12 @@ metadata:
 
 Organize the backend by domain, not by technology. Each slice is a folder named for one area of behavior. When a folder gets crowded, split it by domain cohesion — a slice may split within an existing slice.
 
+## Workflow
+
+1. Create a folder named for the domain behavior slice rather than a technology layer.
+2. Put pure business rules in domain objects and external I/O in `infrastructure/` repositories and mappers.
+3. Coordinate each use case in a service, and expose HTTP entry points through a controller.
+
 ## Folder shape
 
 ```

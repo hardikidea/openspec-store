@@ -18,6 +18,12 @@ Apply WCAG 2.1 AA conformance checks to any design that touches rendered UI or i
 - e2e test selectors or page objects interact with visible controls
 - New components, forms, modals, or navigation are introduced
 
+## Workflow
+
+1. Anchor selectors to `data-testid` or semantic HTML/ARIA roles (never appearance classes, text, or DOM position).
+2. Verify every modified or new page/component against the WCAG 2.1 AA checklist.
+3. Write e2e page objects using purpose-named, role/test-id locators.
+
 ## Selection Rules (Do Not Rely On)
 
 Never select elements by fragile, presentation-coupled attributes in tests or

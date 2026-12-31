@@ -1,6 +1,7 @@
 ---
 name: architecture
 description: Use when a design or implementation needs View/ViewModel/Model separation: screen state and behavior as React hooks, business data and rules independent of React, composition over configuration.
+license: MIT
 ---
 
 # Architecture (View, ViewModel, Model)
@@ -12,6 +13,12 @@ Apply Model → ViewModel → View data-behavior separation to every UI screen. 
 - design.md introduces a new screen, page, or component
 - A View component needs screen state or behavior factored out
 - Business logic is leaking into React components (or vice versa)
+
+## Workflow
+
+1. Place domain data shapes and pure business rules in the **Model** (no React imports).
+2. Encapsulate screen state, user actions, and Model calls in a **ViewModel** React hook.
+3. Keep the **View** focused on rendering UI, displaying loading/error states, and forwarding actions to the ViewModel using composition.
 
 ## View — what the user sees and interacts with
 

@@ -19,6 +19,12 @@ The contract for what the product outcomes look like.
 - **Systemic Coherence** — a programmer must be able to trace how the files fit into a cohesive whole and why each piece is shaped the way it is. Every file, directory, and subtree has a single clear purpose, recursively up to the top. If someone new to the code can't follow that theory, the design fails and must be reworked.
 - **Evolutionary Design** — the design evolves through minimal, incremental, coherence-first changes; when a change shifts responsibilities, rework the design to absorb it cleanly rather than bolting onto the existing shape. Build only for today's problem, in a way that can be cleanly changed later — no speculative future work.
 
+## Workflow
+
+1. **Before changing code:** Evaluate design impact, map coherence for structural shifts, and load established pattern skills.
+2. **While writing code:** Work red-green-refactor with sociable, mock-free tests (`tdd`, `nullables`, `refactoring`), and confirm any new pattern via an ADR.
+3. **Before calling it done:** Update as-built documentation and ADRs to match current behavior.
+
 ## Before you change code
 
 - Evaluate the design impact first. Prefer minimal, coherence-first changes; rework the design to absorb a change cleanly rather than bolting onto the existing shape (Evolutionary Design). Build only for today's problem, not speculative future ones.

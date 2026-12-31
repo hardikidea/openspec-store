@@ -1,6 +1,7 @@
 ---
 name: nullables
 description: Use when writing tests without mocks using Nullables, especially testing code with external I/O (HTTP, files, databases, clocks, random numbers).
+license: MIT
 ---
 
 # Nullables: Testing Without Mocks
@@ -35,6 +36,12 @@ Nullables are production code with an "off switch" for infrastructure—not test
 **Greenfield**: Add wrappers incrementally as tests demand—don't over-engineer upfront.
 
 **Existing codebase**: See [migration.md](references/migration.md) for incremental conversion strategies.
+
+## Workflow
+
+1. Separate pure **Logic** from **Infrastructure** as peers under **Application** (A-Frame architecture).
+2. Add `create()` and `createNull()` factory methods to each Infrastructure wrapper, using an embedded stub for external I/O.
+3. Write narrow, sociable, state-based tests using `createNull()` and assert on outputs or tracked state rather than mock calls.
 
 ## The Foundation: A-Frame Architecture
 
