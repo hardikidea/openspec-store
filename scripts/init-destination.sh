@@ -13,9 +13,14 @@ STORE_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 [ -d "$DEST/.git" ] || { echo "error: $DEST is not a git repo" >&2; exit 1; }
 
 # 2. Re-project read-only artifacts from openspec-store@store_ref into destination
-#    Uses opsx-sample-store-repo/scripts/sync.sh with OPENSPEC_SYNC=1; requires store_repo configured.
+#    Uses the destination repo's scripts/sync.sh with OPENSPEC_SYNC=1; requires store_repo configured.
+#    Falls back to a sibling opsx-sample-store-repo/scripts/sync.sh only if the
+#    destination does not have its own sync script.
 DEST_REL="$(cd "$DEST" && pwd)"
-APP_REPO_SCRIPT="$STORE_ROOT/../opsx-sample-store-repo/scripts/sync.sh"
+APP_REPO_SCRIPT="$DEST/scripts/sync.sh"
+if [[ ! -x "$APP_REPO_SCRIPT" ]]; then
+  APP_REPO_SCRIPT="$STORE_ROOT/../opsx-sample-store-repo/scripts/sync.sh"
+fi
 if [ -x "$APP_REPO_SCRIPT" ]; then
   OPENSPEC_SYNC=1 bash "$APP_REPO_SCRIPT" \
     --store-ref "$STORE_REF" \
