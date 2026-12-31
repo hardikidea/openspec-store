@@ -51,6 +51,14 @@
       "source_path": "skills/naming-analyzer",
       "target_path": "skills/naming-analyzer",
       "strip_git": true
+    },
+    "session-handoff": {
+      "repo": "https://github.com/softaworks/agent-toolkit.git",
+      "ref": "3027f20f3181758385a1bb8c022d4041dfb4de84",
+      "ref_type": "sha",
+      "source_path": "skills/session-handoff",
+      "target_path": "skills/session-handoff",
+      "strip_git": true
     }
   },
   "integrity": {
