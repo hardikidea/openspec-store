@@ -2,6 +2,7 @@
 name: documentation-review
 description: Use when auditing documentation for ownership, duplication, code drift, coverage, findability, and audience fit.
 argument-hint: "[scope]"
+license: MIT
 ---
 
 # Documentation Review
@@ -11,6 +12,10 @@ STARTER_CHARACTER = 🗂
 ## Principles
 
 Read `ai-tooling-doc-conventions`. This skill's job is to review docs against that stance.
+
+## Workflow
+
+Follow these five steps in order without editing docs.
 
 ## Step 1 — Establish the review scope
 

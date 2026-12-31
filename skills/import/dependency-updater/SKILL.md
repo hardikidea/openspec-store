@@ -3,6 +3,7 @@ name: dependency-updater
 description: >-
   Use when dependencies need checking, updating, or auditing across Node.js,
   Python, Go, Rust, Ruby, Java, or .NET projects.
+license: MIT
 metadata:
   category: technique
   triggers: outdated dependencies, update packages, dependency audit, security vulnerability, package manager, lock file, taze, pip-review, cargo-audit, npm audit
@@ -22,7 +23,7 @@ auto-applies minor/patch, prompts for major, and runs security audits.
 - Major version updates require approval before applying
 - Cross-language project with mixed package managers
 
-## How It Works
+## Workflow
 
 The skill follows a 7-step workflow:
 

@@ -1,6 +1,7 @@
 ---
 name: semantic-commits
 description: Use when writing a commit message or discussing commit prefixes, commit conventions, or semantic commits. Follows intent-prefix conventions.
+license: MIT
 ---
 
 # Semantic Commits
@@ -23,3 +24,9 @@ Every commit message starts with one intent prefix that names *why* the change e
 | `ai-tooling` | An update to our AI tooling (e.g. a `SKILL.md`)                                 |
 
 Pick the one prefix that matches the commit's intent.
+
+## Workflow
+
+1. Determine the primary intent of the staged change.
+2. Select the matching `<prefix>` from the table above.
+3. Format the commit subject as `<prefix>: <summary>`.

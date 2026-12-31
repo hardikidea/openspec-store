@@ -2,6 +2,7 @@
 name: tighten
 description: Use when shortening an existing document in place without changing meaning, commands, code, or specifics.
 argument-hint: "[file-or-glob]"
+license: MIT
 ---
 
 # Tighten
@@ -9,6 +10,12 @@ argument-hint: "[file-or-glob]"
 Make a file shorter without losing meaning. This is a concision pass, not a rewrite, not a fact-check, and not a feature. Your job is to remove words that aren't earning their place, then apply the result in place. The one rephrase allowed: neutralizing editorializing tone (see the Tone sections) — which still never changes what the text asserts.
 
 Load `ai-tooling-doc-conventions` first. It owns this repo's human-vs-agent doc boundary and one-way reference direction — the "what is what and where it rules" that this skill's tone bar and relocation flag depend on. This skill carries only its own delta (the concision and tone passes); the boundary itself lives there.
+
+## Workflow
+
+1. Load `ai-tooling-doc-conventions` and resolve the target file(s).
+2. Cut filler, redundancy, and editorializing tone while preserving load-bearing specifics.
+3. Apply edits in place and report word-count changes and any misplaced agent-facing blocks.
 
 ## Resolve the target
 
