@@ -1,0 +1,51 @@
+name: Drift & Skill Sync Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: '0 2 * * *' # daily drift audit
+
+concurrency:
+  group: drift-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  drift-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout openspec-store (control plane)
+        uses: actions/checkout@v4
+
+      - name: Validate SKILL.md frontmatter and relative links
+        run: |
+          chmod +x scripts/sync.sh scripts/check-links.sh
+          ./scripts/sync.sh --check
+
+      - name: Check relative markdown links
+        run: |
+          ./scripts/check-links.sh skills/
+
+      - name: Fail if artifacts/ directory exists in control plane
+        run: |
+          if [ -d artifacts ]; then
+            echo "error: artifacts/ directory found in openspec-store — control plane is artifact-free" >&2
+            exit 1
+          fi
+          echo "OK: no artifacts/ directory in control plane"
+
+      - name: Verify all refs are pinned SHAs (no floating refs)
+        run: |
+          python3 - <<'PY'
+          import json, re, sys
+          with open("lock.json") as f:
+              lock = json.load(f)
+          for name, entry in lock.get("lock", {}).items():
+              ref = entry.get("ref", "")
+              if not re.match(r"^[0-9a-f]{40}$", ref):
+                  print(f"FAIL: {name} ref is not a 40-char SHA: {ref}", file=sys.stderr)
+                  sys.exit(1)
+          print(f"OK: all {len(lock['lock'])} skill refs are pinned 40-char SHAs")
+          PY
