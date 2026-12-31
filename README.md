@@ -106,7 +106,7 @@ What it does:
 5. Installs pre-commit guard (blocks projected-path edits unless `OPENSPEC_SYNC=1`)
 6. Runs `npm install`, `npm test`, `bin/openspec --version`
 
-Result: all five skills mapped (mattpocock, scott-cc, superpowers, ui-ux-pro-max, habit-hooks) and ready to run `/opsx-flux-explorer`.
+Result: all seven skills mapped (mattpocock, scott-cc, superpowers, ui-ux-pro-max, habit-hooks, naming-analyzer, session-handoff) and ready to run `/opsx-flux-explorer`.
 
 ## Promotion flow
 
