@@ -1,6 +1,6 @@
 ---
 name: documentation-review
-description: Audits documentation for ownership, duplication, code drift, coverage, findability, and audience fit. Use when a user asks for a documentation review, or wants docs checked for drift duplication, or single-source-of-truth.
+description: Use when auditing documentation for ownership, duplication, code drift, coverage, findability, and audience fit.
 argument-hint: "[scope]"
 ---
 
