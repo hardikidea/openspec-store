@@ -1,6 +1,6 @@
 ---
 name: review-code
-description: Reviews a diff against a base ref using repo conventions, producing a report without edits or commits. Use when a user requests a review on a branch, diff, PR, etc.
+description: Use when reviewing a diff against a base ref using repo conventions, producing a report without edits or commits.
 ---
 
 ### 1. Establish the review scope (base ref + HEAD)
