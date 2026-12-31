@@ -53,7 +53,7 @@ sha_of() {
   local repo="$1" ref="${2:-}"
   local tmpdir
   tmpdir="$(mktemp -d)"
-  if git -C "$tmpdir" ls-remote "$repo" "${ref:-HEAD}" 2>/dev/null | awk '{print $1}' | grep -E '^[0-9a-f]{40}$' >/dev/null 2>&1; then
+  if git -C "$tmpdir" ls-remote "$repo" "${ref:-HEAD}" 2>/dev/null | awk '{print $1}' | grep -E '^[0-9a-f]{40,64}$' >/dev/null 2>&1; then
     git -C "$tmpdir" ls-remote "$repo" "${ref:-HEAD}" 2>/dev/null | awk '{print $1}'
   else
     echo ""
