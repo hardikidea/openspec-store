@@ -1,6 +1,6 @@
 ---
 name: create-spec
-description: Extracts a behavioral spec from proposed work.
+description: Use when extracting a behavioral spec from proposed work, defining contracts and interfaces only.
 ---
 
 # Create Spec
