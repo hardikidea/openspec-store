@@ -11,6 +11,6 @@ progress:
 - created memory/ templates
 
 pending:
-- review + commit
+- none
 
 last updated: 2026-12-31
