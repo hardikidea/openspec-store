@@ -1,6 +1,6 @@
 ---
 name: create-tasks
-description: Breaks down proposed work into tasks.
+description: Use when breaking down proposed work into tasks, grouped by milestone with verification steps.
 ---
 
 # Create Tasks
