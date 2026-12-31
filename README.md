@@ -40,10 +40,22 @@ openspec-store/
 | superpowers | https://github.com/obra/superpowers.git | skills/superpowers (from skills) | `522986dabe61efd8bee711a6ffe30df679cf6195` |
 | ui-ux-pro-max | https://github.com/nextlevelbuilder/ui-ux-pro-max-skill.git | skills/ui-ux-pro-max (UI/design pages only) | `c5bf3c9af7498dd38ffc0cf74b3c244208d42ea6` |
 | habit-hooks | https://github.com/habit-hooks/habit-hooks.git | skills/habit-hooks (from skills) | `543db5536ed8be87fca5fe1eead09d6818b1e40d` |
+| naming-analyzer | https://github.com/softaworks/agent-toolkit.git | skills/naming-analyzer (from skills/naming-analyzer) | `3027f20f3181758385a1bb8c022d4041dfb4de84` |
+| session-handoff | https://github.com/softaworks/agent-toolkit.git | skills/session-handoff (from skills/session-handoff) | `3027f20f3181758385a1bb8c022d4041dfb4de84` |
 
 All refs are full 40-char SHAs recorded in `lock.json` and `manifest.yaml`.
 There are no floating refs (branches/tags/HEAD) and no `artifacts/` directory
 in this control plane.
+
+## Locally maintained skills (not upstream-synced)
+
+The `skills/import/` directory contains 17 locally maintained skill packs
+referenced by `rules/core.md` and `schemas/openspec-flux/schema.yaml` as
+optional/required skills (e.g. `agent-coding-standards`, `architecture`,
+`create-spec`, `design-story`, `domain-slices`, `implement`, `plan-story-tasks`,
+`react-testing`, `review-code`, `semantic-commits`, `tighten`, `ui-ux-pro-max`
+overlap). These are part of openspec-store itself, not synced from upstream, so
+they are not in `manifest.yaml` or `lock.json`.
 
 ## OpenSpec CLI
 
