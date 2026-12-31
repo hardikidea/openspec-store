@@ -28,7 +28,11 @@ for root, dirs, files in os.walk(base):
             if url.startswith('#') or url.startswith('http') or url.startswith('/') or url.startswith('mailto:'):
                 continue
             checked += 1
-            target = os.path.normpath(os.path.join(rel_dir, url))
+            # Strip anchor/fragment and query before checking file existence
+            link_path = url.split("#", 1)[0].split("?", 1)[0]
+            if not link_path:
+                continue
+            target = os.path.normpath(os.path.join(rel_dir, link_path))
             if not os.path.exists(target):
                 broken.append((path, url, target))
 
