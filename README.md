@@ -1,11 +1,30 @@
-# openspec-store — Control Plane
+# 🚀 openspec-store — Control Plane
 
-Canonical control plane for the hub-and-spoke OpenSpec workspace. This repo
-holds the rules, synced upstream skills, canonical specs, the OpenSpec schema,
-and the sync/promotion scripts. The execution plane (`app-repo`) projects
-`rules/`, `skills/`, and `schemas/openspec-flux/` from here as read-only.
+Canonical control plane for the hub-and-spoke OpenSpec workspace. This repo holds
+the rules, synced upstream skills, canonical specs, the OpenSpec schema, and the
+sync/promotion scripts. The execution plane (`app-repo`) projects `rules/`,
+`skills/`, and `schemas/openspec-flux/` from here as read-only.
 
-## Layout
+---
+
+## 📊 Stats
+
+| Metric | Value |
+| ------ | ----- |
+| 🧩 Pinned upstream skills | 7 |
+| 📜 Governance rules files | 1 |
+| 📄 Canonical spec artifacts | 4 |
+| 🔧 Schema stages | 4 |
+| 🔒 Full-SHA lock entries | 7 |
+
+![Pinned skills](https://img.shields.io/badge/skills-7-blue)
+![Specs](https://img.shields.io/badge/specs-4-blue)
+![Rules](https://img.shields.io/badge/rules-1-blue)
+![Lock file](https://img.shields.io/badge/lock-full%20SHA-green)
+
+---
+
+## 📂 Layout
 
 ```
 openspec-store/
@@ -19,12 +38,16 @@ openspec-store/
 └── SETUP.md               # step-by-step setup and usage
 ```
 
-## Getting started
+---
+
+## 🚀 Getting started
 
 See [`SETUP.md`](SETUP.md) for prerequisites, clone, sync, verify, bump,
 destination init, and promote workflows.
 
-## Upstream skills (pinned)
+---
+
+## 🧩 Upstream skills (pinned)
 
 | Skill           | Upstream repo                                               | Target                 | Pinned SHA                                 |
 | --------------- | ----------------------------------------------------------- | ---------------------- | ------------------------------------------ |
@@ -40,20 +63,26 @@ All refs are full 40-char SHAs recorded in `lock.json` and `manifest.yaml`.
 There are no floating refs (branches/tags/HEAD) and no `artifacts/` directory
 in this control plane.
 
-## Locally maintained skills (not upstream-synced)
+---
+
+## 🛠️ Locally maintained skills (not upstream-synced)
 
 The `skills/import/` directory contains locally maintained skill packs referenced
 by `rules/core.md` and `schemas/openspec-flux/schema.yaml`. They are part of
 openspec-store itself, not synced from upstream, so they are not in
 `manifest.yaml` or `lock.json`.
 
-## Rules
+---
+
+## 📜 Rules
 
 See `rules/core.md`: minimal vertical slices, TDD, mutation testing only on
 `design.md` targets, habit-hooks coaching priority, no unapproved snoozes,
 strict budgets, lazy skill gating, and no edits inside projected paths.
 
-## Promotion flow
+---
+
+## 🔄 Promotion flow
 
 Changes to rules/skills/schemas originate here:
 
@@ -61,3 +90,5 @@ Changes to rules/skills/schemas originate here:
 2. `opsx-sample-store-repo/scripts/promote.sh` copies only approved `specs/` or
    `rules/` deltas to a branch/PR in `openspec-store` (never `artifacts/`).
 3. Merge → `opsx-sample-store-repo/scripts/sync.sh` re-projects from `store_ref`.
+
+---
