@@ -11,12 +11,14 @@ and the sync/promotion scripts. The execution plane (`app-repo`) projects
 openspec-store/
 ├── rules/                 # governance rules (core.md)
 ├── skills/                # synced upstream skills (pinned SHAs)
-│   ├── openspec/          # openspec-native skill (placeholder)
 │   ├── mattpocock/        # mattpocock/skills -> skills/engineering
 │   ├── scott-cc/          # citadelgrad/scott-cc -> skills
 │   ├── superpowers/       # obra/superpowers -> skills
 │   ├── ui-ux-pro-max/     # nextlevelbuilder/ui-ux-pro-max-skill (UI/design pages only)
-│   └── habit-hooks/       # habit-hooks/habit-hooks -> skills
+│   ├── habit-hooks/       # habit-hooks/habit-hooks -> skills
+│   ├── naming-analyzer/   # softaworks/agent-toolkit -> skills/naming-analyzer
+│   ├── session-handoff/   # softaworks/agent-toolkit -> skills/session-handoff
+│   └── import/            # locally maintained skill packs (not upstream-synced)
 ├── specs/                 # canonical proposal/spec/design artifacts
 ├── schemas/
 │   └── openspec-flux/
