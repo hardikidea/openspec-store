@@ -1,6 +1,6 @@
 ---
 name: tighten
-description: Shortens an existing document in place without changing meaning, commands, code, or specifics. Use for `/tighten` or requests to make prose more concise, trim a doc, or cut fluff.
+description: Use when shortening an existing document in place without changing meaning, commands, code, or specifics.
 argument-hint: "[file-or-glob]"
 ---
 
