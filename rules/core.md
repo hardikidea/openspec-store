@@ -82,6 +82,26 @@ Skills are loaded lazily, never up front:
 - UI/design pages: `ui-ux-pro-max` is **mandated for the `design` stage** when a
   `design.md` targets UI/design pages (`schema.yaml` `design.required_skills`).
   It is lazy-loaded and `ask`-gated — never loaded up front.
+- Frontend implementation: `frontend-design` is **mandated for the `design`
+  stage** when a `design.md` produces frontend UI code (HTML, CSS, Tailwind,
+  React/Vue/Svelte components) with design-system tokens, responsive layouts,
+  and dark mode. It is lazy-loaded and `ask`-gated — never loaded up front.
+- Wireframes: `wireframing` is **mandated for the `design` stage** when a
+  `design.md` requires low-, mid-, or high-fidelity wireframes with component
+  inventories, interaction annotations, and responsive breakpoint specs. It is
+  lazy-loaded and `ask`-gated — never loaded up front.
+- User journeys: `user-flow-mapping` is **mandated for the `design` stage**
+  when a `design.md` maps user flows with Mermaid diagrams, decision points,
+  error states, and conversion metrics. It is lazy-loaded and `ask`-gated —
+  never loaded up front.
+- Accessibility compliance: `accessibility-testing` is **mandated for the
+  `design` stage** when a `design.md` targets UI/design pages and must be
+  audited against WCAG 2.1 AA/AAA with remediation code. It is lazy-loaded and
+  `ask`-gated — never loaded up front.
+- Brand identity: `logo-design` is **mandated for the `design` stage** when a
+  `design.md` produces a logo or brand identity deliverable (design brief,
+  concept directions, file formats, usage guidelines). It is lazy-loaded and
+  `ask`-gated — never loaded up front.
 - Screen architecture: `architecture` (View / ViewModel / Model) is **mandated
   for the `design` stage** when a `design.md` introduces a new screen, page, or
   component. It is lazy-loaded and `ask`-gated — never loaded up front.
