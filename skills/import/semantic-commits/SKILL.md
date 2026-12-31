@@ -1,6 +1,6 @@
 ---
 name: semantic-commits
-description: Commit-message intent-prefix conventions. Use when writing a commit message or discussing commit prefixes, commit conventions, or semantic commits.
+description: Use when writing a commit message or discussing commit prefixes, commit conventions, or semantic commits. Follows intent-prefix conventions.
 ---
 
 # Semantic Commits
