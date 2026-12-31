@@ -1,13 +1,14 @@
 ---
 name: create-spec
 description: Use when extracting a behavioral spec from proposed work, defining contracts and interfaces only.
+license: MIT
 ---
 
 # Create Spec
 
 STARTER_CHARACTER = 📜
 
-## Steps
+## Workflow
 
 ### Step 1: Identify the capabilities
 

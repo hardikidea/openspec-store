@@ -1,7 +1,14 @@
 ---
 name: design-story
 description: Use when creating a design for a story, covering technical requirements, data, auth, observability, and rollback.
+license: MIT
 ---
+
+# Design Story
+
+## Workflow
+
+Follow these steps in order to produce a grounded story design.
 
 ## Step 1: Ensure Technical Requirements are understood
 

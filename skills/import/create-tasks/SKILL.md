@@ -1,13 +1,14 @@
 ---
 name: create-tasks
 description: Use when breaking down proposed work into tasks, grouped by milestone with verification steps.
+license: MIT
 ---
 
 # Create Tasks
 
 STARTER_CHARACTER = 📋
 
-## Steps
+## Workflow
 
 ### Step 1: Write the task plan
 

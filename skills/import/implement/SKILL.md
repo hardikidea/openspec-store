@@ -1,9 +1,16 @@
 ---
 name: implement
 description: Use when implementing a scoped piece of work based on a spec or task list, or on a change agreed with the user in the current conversation.
+license: MIT
 ---
 
+# Implement
+
 STARTER_CHARACTER = 🛠
+
+## Workflow
+
+Execute the task groups sequentially, verifying baseline, each task, and the final review.
 
 ## Step 0 — Identify the source of the work
 

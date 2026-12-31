@@ -1,7 +1,14 @@
 ---
 name: plan-story-tasks
 description: Use when creating tasks for a story, grouped by milestone with prerequisite refactors and deploy gates.
+license: MIT
 ---
+
+# Plan Story Tasks
+
+## Workflow
+
+Follow these four steps to produce a deployable, TDD-shaped task plan.
 
 ## Step 1: Review the design and survey the codebase
 

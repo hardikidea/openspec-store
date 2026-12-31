@@ -1,7 +1,12 @@
 ---
 name: review-code
 description: Use when reviewing a diff against a base ref using repo conventions, producing a report without edits or commits.
+license: MIT
 ---
+
+# Review Code
+
+## Workflow
 
 ### 1. Establish the review scope (base ref + HEAD)
 

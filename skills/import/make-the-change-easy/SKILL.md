@@ -1,13 +1,14 @@
 ---
 name: make-the-change-easy
 description: Use when finding refactorings that make proposed work easier before implementing.
+license: MIT
 ---
 
 # Make the Change Easy, Then Make the Easy Change
 
 STARTER_CHARACTER = 🧹
 
-## Steps
+## Workflow
 
 ### Step 1: Survey the code
 
