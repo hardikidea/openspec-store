@@ -24,6 +24,7 @@ Test-first is mandatory on every `apply` stage. No exceptions.
 - Green: write the minimal implementation to make the test pass.
 - Refactor: only after tests pass, keep the same green bar.
 - No production code without a failing test first.
+- Each task is its own green commit; never split red and green into separate commits.
 - A change is not complete until its tests are green and the mutation-testing
   gate (section 4) passes for `design.md` targets.
 
@@ -40,6 +41,8 @@ Scoped mutation testing applies exclusively to `design.md` targets:
   or non-design artifacts.
 - A `design.md` is only "applied" when its mutants are killed at the
   configured threshold and the habit-hooks coach reports clean.
+- Record the mutation score and threshold gate in the change record/memory
+  before committing (e.g. `src/auth/` = 80.24% ≥ 80%).
 
 ## 4. habit-hooks coaching priority
 
@@ -107,3 +110,16 @@ mandated, none are required, and every skill is ask-gated.
   `habit-hooks` if installed.
 - No `artifacts/` directory may exist in `openspec-store` (control plane is
   artifact-free).
+
+## 10. One question at a time
+
+During explore and clarification, ask one question at a time. Do not batch
+multiple questions in a single turn. Wait for the user's answer before asking
+the next.
+
+## 11. Controller error status codes
+
+Controllers must map expected domain/business errors to the appropriate 4xx
+status code (e.g. 409 for re-enrollment or not-enrolled, 401 for invalid
+credentials/token). Return 500 only for unexpected/internal failures. Never
+let an expected service/repository error surface as a 500.
