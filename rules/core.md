@@ -18,11 +18,12 @@ touching the fewest files, one schema stage at a time.
 
 ## 2. TDD (Test-Driven Development)
 
-Test-first is mandatory on every `apply` stage:
+Test-first is mandatory on every `apply` stage. No exceptions.
 
 - Red: write a failing test for the behavior before any implementation code.
 - Green: write the minimal implementation to make the test pass.
 - Refactor: only after tests pass, keep the same green bar.
+- No production code without a failing test first.
 - A change is not complete until its tests are green and the mutation-testing
   gate (section 4) passes for `design.md` targets.
 
@@ -75,48 +76,16 @@ habit-hooks is the primary structural coach and runs before any reviewer:
 
 ## 7. Lazy skill gating
 
-Skills are loaded lazily, never up front:
+Skills are loaded lazily, never up front. All skills are nullable — none are
+mandated, none are required, and every skill is ask-gated.
 
 - Only gate the skills a stage actually needs (see `openspec/config.yaml`
   `skillsScope: project` and `opencode.jsonc` skill gates).
-- UI/design pages: `ui-ux-pro-max` is **mandated for the `design` stage** when a
-  `design.md` targets UI/design pages (`schema.yaml` `design.required_skills`).
-  It is lazy-loaded and `ask`-gated — never loaded up front.
-- Frontend implementation: `frontend-design` is **mandated for the `design`
-  stage** when a `design.md` produces frontend UI code (HTML, CSS, Tailwind,
-  React/Vue/Svelte components) with design-system tokens, responsive layouts,
-  and dark mode. It is lazy-loaded and `ask`-gated — never loaded up front.
-- Wireframes: `wireframing` is **mandated for the `design` stage** when a
-  `design.md` requires low-, mid-, or high-fidelity wireframes with component
-  inventories, interaction annotations, and responsive breakpoint specs. It is
-  lazy-loaded and `ask`-gated — never loaded up front.
-- User journeys: `user-flow-mapping` is **mandated for the `design` stage**
-  when a `design.md` maps user flows with Mermaid diagrams, decision points,
-  error states, and conversion metrics. It is lazy-loaded and `ask`-gated —
-  never loaded up front.
-- Accessibility compliance: `accessibility-testing` is **mandated for the
-  `design` stage** when a `design.md` targets UI/design pages and must be
-  audited against WCAG 2.1 AA/AAA with remediation code. It is lazy-loaded and
-  `ask`-gated — never loaded up front.
-- Brand identity: `logo-design` is **mandated for the `design` stage** when a
-  `design.md` produces a logo or brand identity deliverable (design brief,
-  concept directions, file formats, usage guidelines). It is lazy-loaded and
-  `ask`-gated — never loaded up front.
-- Screen architecture: `architecture` (View / ViewModel / Model) is **mandated
-  for the `design` stage** when a `design.md` introduces a new screen, page, or
-  component. It is lazy-loaded and `ask`-gated — never loaded up front.
-- Backend structure: `domain-slices` is **mandated for the `design` stage** when
-  a `design.md` introduces or changes backend folder organization. Backend code
-  is organized by domain slice, not technology layer. It is lazy-loaded and
-  `ask`-gated — never loaded up front.
-- Frontend testing: `react-testing` is **mandated for the `apply` stage** when
-  writing or reviewing React component or hook tests (test harness, boundaries,
-  concise bodies, BDD setup, axe-core accessibility tests). It is lazy-loaded
-  and `ask`-gated — never loaded up front.
-- Agent coding standards: `agent-coding-standards` is **mandated for the
-  `apply` stage** whenever implementation code is written or changed (golden
-  principles, before-change checks, while-writing standards, done-checks). It
-  is lazy-loaded and `ask`-gated — never loaded up front.
+- Skills are optional and nullable; a stage may run with zero skills loaded.
+- When a skill is loaded, it is lazy-loaded and `ask`-gated — never loaded up front.
+- `ui-ux-pro-max`, `frontend-design`, `wireframing`, `user-flow-mapping`,
+  `accessibility-testing`, `logo-design`, `architecture`, `domain-slices`,
+  `react-testing`, `agent-coding-standards` are all nullable and ask-gated.
 - Coaching/review: `habit-hooks` then a fresh `habit-hooks-review` sub-agent in
   `apply`.
 - Cross-cutting review skills (`scott-cc/*`, `superpowers/*`) are `ask`-gated.
