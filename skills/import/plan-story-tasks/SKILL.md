@@ -1,6 +1,6 @@
 ---
 name: plan-story-tasks
-description: Creates tasks for a story.
+description: Use when creating tasks for a story, grouped by milestone with prerequisite refactors and deploy gates.
 ---
 
 ## Step 1: Review the design and survey the codebase
