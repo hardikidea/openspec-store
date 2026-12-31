@@ -1,6 +1,6 @@
 ---
 name: implement
-description: "Implement a scoped piece of work based on a spec or task list, or on a change agreed with the user in the current conversation."
+description: Use when implementing a scoped piece of work based on a spec or task list, or on a change agreed with the user in the current conversation.
 ---
 
 STARTER_CHARACTER = 🛠
