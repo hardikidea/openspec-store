@@ -123,3 +123,17 @@ Controllers must map expected domain/business errors to the appropriate 4xx
 status code (e.g. 409 for re-enrollment or not-enrolled, 401 for invalid
 credentials/token). Return 500 only for unexpected/internal failures. Never
 let an expected service/repository error surface as a 500.
+
+## 12. Task groups & commit discipline
+
+Every change is broken into task groups, each its own green commit:
+
+- Each task group contains related functionality that can be independently
+  deployed and reviewed. A task group need not be releasable.
+- Each task is its own green commit. Never split red and green into separate
+  tasks/commits.
+- When a task group must be live in production before the next one is built,
+  end it with a deploy gate task: `- [ ] N.M Deploy gate: a human integrates
+  and deploys Task Group N. Do not start Task Group N+1.`
+- The plan ends with a validation task group: either a manual check by a human
+  or something the agent can run.
