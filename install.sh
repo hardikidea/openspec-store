@@ -258,6 +258,20 @@ main() {
   ok "Destination configured successfully."
 
   # ------------------------------------------------------------------
+  # Step 4.5: Sync openspec/config.yaml store_ref
+  # ------------------------------------------------------------------
+  step "Step 4.5 — Sync openspec/config.yaml store_ref"
+  CONFIG_YAML="$DEST/openspec/config.yaml"
+  if [[ -f "$CONFIG_YAML" ]]; then
+    info "Updating store_ref in openspec/config.yaml ..."
+    sed -i '' "s/store_ref: [0-9a-f]*/store_ref: $STORE_REF/" "$CONFIG_YAML" 2>/dev/null || \
+    sed -i "s/store_ref: [0-9a-f]*/store_ref: $STORE_REF/" "$CONFIG_YAML"
+    ok "store_ref synced to $STORE_REF"
+  else
+    warn "openspec/config.yaml not found — skipping store_ref sync"
+  fi
+
+  # ------------------------------------------------------------------
   # Step 5: Validate
   # ------------------------------------------------------------------
   step "Step 5 — Validation"
