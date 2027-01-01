@@ -104,7 +104,7 @@ Step 3 of the review says which lenses apply to each target type. For each lens 
 
 - **Prompt:** Is the thing being fixed or extended actually used?
 - **Additive reflex:** keep improving a feature nobody uses.
-- **Example:** A bug report against a legacy report page with no visits in a year. Delete the page.
+- **Example:** A bug report against a report page with no visits in a year. Delete the page.
 
 ### L12. Remove a constraint
 

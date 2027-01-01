@@ -97,7 +97,7 @@ class Scenario:
     polarity: str
     prompt: str
     expected_load: bool
-    route_family: str = "legacy"
+    route_family: str = "standard"
     repeat: int = 1
 
 
@@ -112,7 +112,7 @@ class ScenarioResult:
     stdout_sha256: str
     stderr_sha256: str
     state_sha256: str
-    route_family: str = "legacy"
+    route_family: str = "standard"
     repeat: int = 1
     prompt_disclosed: bool = False
     raw_stdout_path: str | None = None
@@ -1680,7 +1680,7 @@ def run_corpus(
     # gone before the report is built.
     retention_root = runtime_root / "retained"
     retain_error_streams = all(
-        scenario.route_family == "legacy" for scenario in scenarios
+        scenario.route_family == "standard" for scenario in scenarios
     )
     results: list[ScenarioResult] = []
     retained_lanes = 0

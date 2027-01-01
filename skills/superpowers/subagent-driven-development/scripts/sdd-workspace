@@ -18,7 +18,7 @@
 # without hardlinks). A workspace with no marker
 # predates the marker scheme and is adopted for the current plan so in-flight
 # workspaces keep resolving — which means the first collision on such a
-# legacy workspace adopts instead of detecting; acceptable, marker-less
+# workspace adopts instead of detecting; acceptable, marker-less
 # workspaces age out as plans finish. A plan file that no longer exists
 # resolves to the workspace whose marker already names it (#2630), so the
 # tasks after the one that deleted it still complete and review.
@@ -64,7 +64,7 @@ slug=$(basename "$plan" .md)
 # repo-relative marker check needs both in the same form. Two steps, so a
 # failing sdd-repo stops the script instead of handing cd an empty path.
 # Invoke via bash rather than direct exec: some extractors (Python zipfile)
-# strip Unix exec bits when unpacking marketplace packages (#2040).
+# strip Unix exec bits when unpacking packages (#2040).
 toplevel=$("${BASH:-bash}" "$here/sdd-repo")
 root=$(CDPATH='' cd -- "$toplevel" && pwd -P)
 base="$root/.superpowers/sdd"
@@ -184,7 +184,7 @@ trap cleanup_marker EXIT
 
 # True when the workspace at $1 is (or becomes) this plan's: an existing
 # marker must name this plan; a missing marker means a new workspace or a
-# pre-marker legacy one, and either way the plan claims it atomically by
+# pre-marker one, and either way the plan claims it atomically by
 # staging a populated marker file and linking it into place.
 claim_candidate() {
   local cand=$1

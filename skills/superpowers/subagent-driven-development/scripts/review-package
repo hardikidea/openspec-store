@@ -28,7 +28,7 @@ base=$2
 head=$3
 
 # Invoke via bash rather than direct exec: some extractors (Python zipfile)
-# strip Unix exec bits when unpacking marketplace packages (#2040).
+# strip Unix exec bits when unpacking packages (#2040).
 repo=$("${BASH:-bash}" "$here/sdd-repo" --with-commit)
 
 # Resolve/validate deleted plans via sdd-workspace before range guards, even

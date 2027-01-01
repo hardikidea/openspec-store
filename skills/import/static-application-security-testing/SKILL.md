@@ -63,7 +63,7 @@ the development lifecycle.
 
 ## Supported Technologies
 
-- **Multi-language**: Semgrep (Python, JS/TS, Java, Go, Ruby, C#, PHP, Kotlin,
+- **Multi-language**: Semgrep (Python, JS/TS, Java, Go, Ruby, C#, Kotlin,
   Rust)
 - **Deep Semantic Analysis**: CodeQL (Java, JavaScript, Python, C/C++, C#,
   Go, Ruby)

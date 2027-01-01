@@ -575,7 +575,7 @@ Use the v2 API endpoint: `api.example.com/v2/messages`
 ## Old patterns
 
 <details>
-<summary>Legacy v1 API (deprecated 2025-08)</summary>
+<summary>v1 API (deprecated 2025-08)</summary>
 
 The v1 API used: `api.example.com/v1/messages`
 
