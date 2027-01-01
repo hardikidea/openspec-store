@@ -77,8 +77,6 @@ for target in \
   "$DEST_ABS/.opencode/rules" \
   "$DEST_ABS/.opencode/skills" \
   "$DEST_ABS/.opencode/commands" \
-  "$DEST_ABS/.claude/commands" \
-  "$DEST_ABS/.codex/commands" \
   "$DEST_ABS/openspec/schemas/openspec-flux"; do
   if [[ -L "$target" ]]; then
     rm "$target"
@@ -169,41 +167,7 @@ if [[ -d "$STORE_ROOT/.opencode/commands" ]]; then
 fi
 
 # ---------------------------------------------------------------------------
-# 6b. Project .claude/commands (read-only symlink)
-# ---------------------------------------------------------------------------
-if [[ -d "$STORE_ROOT/.claude/commands" ]]; then
-  if [[ -L "$DEST_ABS/.claude/commands" ]]; then
-    rm "$DEST_ABS/.claude/commands"
-  elif [[ -d "$DEST_ABS/.claude/commands" && -z "$(ls -A "$DEST_ABS/.claude/commands" 2>/dev/null)" ]]; then
-    rmdir "$DEST_ABS/.claude/commands"
-  elif [[ -e "$DEST_ABS/.claude/commands" && ! -L "$DEST_ABS/.claude/commands" ]]; then
-    warn "skipping .claude/commands projection — $DEST_ABS/.claude/commands already exists as a real file/directory"
-  fi
-  if [[ ! -e "$DEST_ABS/.claude/commands" ]]; then
-    ln -s "$(relpath "$DEST_ABS/.claude/commands" "$STORE_ROOT/.claude/commands")" "$DEST_ABS/.claude/commands"
-    log "Projected .claude/commands -> openspec-store/.claude/commands (symlink)"
-  fi
-fi
-
-# ---------------------------------------------------------------------------
-# 6c. Project .codex/commands (read-only symlink)
-# ---------------------------------------------------------------------------
-if [[ -d "$STORE_ROOT/.codex/commands" ]]; then
-  if [[ -L "$DEST_ABS/.codex/commands" ]]; then
-    rm "$DEST_ABS/.codex/commands"
-  elif [[ -d "$DEST_ABS/.codex/commands" && -z "$(ls -A "$DEST_ABS/.codex/commands" 2>/dev/null)" ]]; then
-    rmdir "$DEST_ABS/.codex/commands"
-  elif [[ -e "$DEST_ABS/.codex/commands" && ! -L "$DEST_ABS/.codex/commands" ]]; then
-    warn "skipping .codex/commands projection — $DEST_ABS/.codex/commands already exists as a real file/directory"
-  fi
-  if [[ ! -e "$DEST_ABS/.codex/commands" ]]; then
-    ln -s "$(relpath "$DEST_ABS/.codex/commands" "$STORE_ROOT/.codex/commands")" "$DEST_ABS/.codex/commands"
-    log "Projected .codex/commands -> openspec-store/.codex/commands (symlink)"
-  fi
-fi
-
-# ---------------------------------------------------------------------------
-# 7. Write destination lock file (pinned store_ref)
+# 6b. Write destination lock file (pinned store_ref)
 # ---------------------------------------------------------------------------
 cat > "$DEST_ABS/opencode-sync.lock.json" <<LOCK
 {
@@ -218,9 +182,7 @@ cat > "$DEST_ABS/opencode-sync.lock.json" <<LOCK
     { "from": "openspec-store/rules", "to": ".opencode/rules", "read_only": true },
     { "from": "openspec-store/skills", "to": ".opencode/skills", "read_only": true },
     { "from": "openspec-store/openspec/schemas/openspec-flux", "to": "openspec/schemas/openspec-flux", "read_only": true },
-    { "from": "openspec-store/.opencode/commands", "to": ".opencode/commands", "read_only": true },
-    { "from": "openspec-store/.claude/commands", "to": ".claude/commands", "read_only": true },
-    { "from": "openspec-store/.codex/commands", "to": ".codex/commands", "read_only": true }
+    { "from": "openspec-store/.opencode/commands", "to": ".opencode/commands", "read_only": true }
   ],
   "integrity": {
     "no_floating_refs": true,
