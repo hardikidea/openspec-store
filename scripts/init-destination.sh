@@ -70,6 +70,21 @@ log "Store root:  $STORE_ROOT"
 # ---------------------------------------------------------------------------
 # 2. Create destination directory structure
 # ---------------------------------------------------------------------------
+# Remove any pre-existing symlinks at target paths (mkdir -p fails on them)
+for target in \
+  "$DEST_ABS/.opencode/rules" \
+  "$DEST_ABS/.opencode/skills" \
+  "$DEST_ABS/.opencode/commands" \
+  "$DEST_ABS/openspec/schemas/openspec-flux" \
+  "$DEST_ABS/openspec/changes" \
+  "$DEST_ABS/openspec/changes/archive" \
+  "$DEST_ABS/openspec/specs" \
+  "$DEST_ABS/scripts" \
+  "$DEST_ABS/.githooks"; do
+  if [[ -L "$target" ]] || [[ -e "$target" ]]; then
+    rm -rf "$target"
+  fi
+done
 mkdir -p "$DEST_ABS/.opencode/rules" \
          "$DEST_ABS/.opencode/skills" \
          "$DEST_ABS/.opencode/commands" \
