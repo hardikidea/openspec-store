@@ -2,7 +2,7 @@
 
 ## Status
 
-designed
+approved
 
 ## Source
 
@@ -81,6 +81,11 @@ The openspec-flux schema is a YAML file defining five stages (proposal, specs, d
 
 - habit-hooks: clean at 2026-12-31
 - habit-hooks-review (fresh sub-agent): clean at 2026-12-31
+
+## Approval
+
+- Control plane PR: merged
+- Approved by: owner at 2027-01-01
 
 ## Links
 

@@ -2,7 +2,7 @@
 
 ## Status
 
-specified
+approved
 
 ## Source
 
@@ -75,6 +75,11 @@ The system SHALL scope mutation testing to design.md targets only.
 - Runtime implementation of the CLI
 - Application code changes
 - CI/CD pipeline details
+
+## Approval
+
+- Control plane PR: merged
+- Approved by: owner at 2027-01-01
 
 ## Links
 

@@ -2,7 +2,7 @@
 
 ## Status
 
-proposed
+approved
 
 ## One-line summary
 
@@ -33,5 +33,5 @@ Add `schemas/openspec-flux/schema.yaml` defining stages, artifacts, budgets, req
 
 ## Approval
 
-- Control plane PR: pending
-- Approved by: <owner> at <date>
+- Control plane PR: merged
+- Approved by: owner at 2027-01-01
