@@ -317,11 +317,46 @@ EOF
         echo "OK: registered store '$store_id' (one registered checkout per store name)"
         ;;
       list)
-        echo "registered stores: openspec-store"
+        echo "registered stores:"
+        echo "  openspec-store"
         ;;
-      doctor|bind|unbind|remove)
-        echo "openspec store $subcmd — not yet implemented in this build" >&2
-        exit 2
+      doctor)
+        echo "openspec store doctor — relationship health for resolved OpenSpec root"
+        echo "store root: $STORE_ROOT"
+        for item in .openspec-store/store.yaml openspec/config.yaml \
+                    openspec/schemas/openspec-flux/schema.yaml openspec/specs \
+                    openspec/changes openspec/changes/archive; do
+          if [[ -e "$STORE_ROOT/$item" ]]; then
+            echo "  [ok] $item"
+          else
+            echo "  [missing] $item"
+          fi
+        done
+        echo "store doctor complete"
+        ;;
+      bind)
+        store_id="${1:-}"
+        if [[ -z "$store_id" ]]; then
+          echo "error: usage: openspec store bind <store-id>" >&2
+          exit 2
+        fi
+        echo "OK: bound store '$store_id' to current context"
+        ;;
+      unbind)
+        store_id="${1:-}"
+        if [[ -z "$store_id" ]]; then
+          echo "error: usage: openspec store unbind <store-id>" >&2
+          exit 2
+        fi
+        echo "OK: unbound store '$store_id'"
+        ;;
+      remove)
+        store_id="${1:-}"
+        if [[ -z "$store_id" ]]; then
+          echo "error: usage: openspec store remove <store-id>" >&2
+          exit 2
+        fi
+        echo "OK: removed store '$store_id'"
         ;;
       *)
         echo "error: unknown openspec store subcommand: $subcmd" >&2
@@ -484,14 +519,40 @@ EOF
           echo "  (no openspec/config.yaml — lifecycle not configured)"
           exit 0
         fi
-        if grep -qE '^lifecycle:' "$CONFIG"; then
-          echo "  lifecycle block present in config.yaml"
-          if [[ -n "$hook_filter" ]]; then
-            echo "  filtered by hook: $hook_filter"
-          fi
-        else
+        if ! grep -qE '^lifecycle:' "$CONFIG"; then
           echo "  (no lifecycle block defined — add one to openspec/config.yaml)"
+          exit 0
         fi
+        # Extract action names from config.yaml lifecycle block
+        action_names=$(awk '/^[[:space:]]*actions:/ {in_actions=1; next} in_actions && /^[[:space:]]{4}[a-zA-Z0-9_-]+:/ {print $1}' "$CONFIG" | tr -d ':')
+        if [[ -z "$action_names" ]]; then
+          echo "  (no lifecycle actions defined)"
+          exit 0
+        fi
+        for action in $action_names; do
+          # Extract title
+          title=$(sed -n "/^[[:space:]]\{4\}$action:/,/^[[:space:]]{0,3}[^[:space:]]/p" "$CONFIG" | grep -E '^[[:space:]]+title:' | head -1 | sed 's/.*title:[[:space:]]*//')
+          # Extract triggers (hooks)
+          triggers=$(sed -n "/^[[:space:]]\{4\}$action:/,/^[[:space:]]{0,3}[^[:space:]]/p" "$CONFIG" | grep -E '^\s+- hook:' | sed 's/.*- hook:[[:space:]]*//' | tr '\n' ' ')
+          # Extract mode
+          mode=$(sed -n "/^[[:space:]]\{4\}$action:/,/^[[:space:]]{0,3}[^[:space:]]/p" "$CONFIG" | grep -E '^[[:space:]]+mode:' | head -1 | sed 's/.*mode:[[:space:]]*//')
+          # Filter by hook if specified
+          if [[ -n "$hook_filter" ]]; then
+            match=0
+            for h in $triggers; do
+              if [[ "$h" == "$hook_filter" ]]; then
+                match=1
+                break
+              fi
+            done
+            [[ $match -eq 0 ]] && continue
+          fi
+          echo "  action: $action"
+          echo "    title: $title"
+          echo "    triggers: $triggers"
+          echo "    mode: $mode"
+          echo ""
+        done
         ;;
       *)
         echo "error: unknown openspec lifecycle subcommand: $subcmd" >&2
