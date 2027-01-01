@@ -159,13 +159,13 @@ Every change is broken into task groups, each its own green commit:
 
 Every requirement is a fresh change with its own change-id. Its artifacts
 (proposal.md, spec.md, design.md, tasks.md, change.json) live under
-`artifacts/changes/<change-id>/` in the execution plane (`app-repo`).
+`openspec/changes/<change-id>/` in the execution plane (`app-repo`).
 
 - Never write per-change artifacts to `specs/` in `app-repo`. The `specs/`
   directory is not the apply-stage location for per-change artifacts.
 - Each change-id gets a fresh directory; do not reuse or overwrite another
   change's directory.
 - When a change is archived, move the whole `<change-id>/` directory from
-  `artifacts/changes/` to `artifacts/archive/<change-id>/`.
-- `artifacts/` is NEVER synced to or from `openspec-store` (control plane is
-  artifact-free).
+  `openspec/changes/` to `openspec/archive/<change-id>/`.
+- `openspec/changes/` is NEVER synced to or from `openspec-store` (control
+  plane is artifact-free).
