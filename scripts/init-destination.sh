@@ -52,9 +52,9 @@ resolve_store_ref() {
 
 STORE_REF="$(resolve_store_ref)"
 
-# Validate SHA format (40 hex chars)
-if ! echo "$STORE_REF" | grep -E '^[0-9a-f]{40}$' >/dev/null; then
-  err "store_ref '$STORE_REF' is not a full 40-char SHA. No floating refs allowed."
+# Validate SHA format (SHA-1: 40 hex chars, or SHA-256: 64 hex chars)
+if ! echo "$STORE_REF" | grep -E '^[0-9a-f]{40}$|^[0-9a-f]{64}$' >/dev/null; then
+  err "store_ref '$STORE_REF' is not a full SHA (40 or 64 hex chars). No floating refs allowed."
 fi
 
 # ---------------------------------------------------------------------------
@@ -162,8 +162,8 @@ fi
 # 9. Install pre-commit guard (blocks projected-path edits unless OPENSPEC_SYNC=1)
 # ---------------------------------------------------------------------------
 if [[ -f "$STORE_ROOT/.githooks/pre-commit" ]]; then
-  ln -sfn "$(relpath "$DEST_ABS/.git/hooks/pre-commit" "$STORE_ROOT/.githooks/pre-commit")" "$DEST_ABS/.git/hooks/pre-commit" 2>/dev/null \
-    || cp "$STORE_ROOT/.githooks/pre-commit" "$DEST_ABS/.git/hooks/pre-commit"
+  mkdir -p "$DEST_ABS/.git/hooks"
+  cp "$STORE_ROOT/.githooks/pre-commit" "$DEST_ABS/.git/hooks/pre-commit"
   chmod +x "$DEST_ABS/.git/hooks/pre-commit"
   log "Installed pre-commit guard."
 else
