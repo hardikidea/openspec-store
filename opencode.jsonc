@@ -1,0 +1,30 @@
+// openspec-store / opencode.jsonc
+// Skill gate configuration. All skills are ask-gated by default; none are loaded up front.
+// See openspec/config.yaml skillsScope: project and rules/core.md section 7.
+
+{
+  "skillsScope": "project",
+  "loadUpFront": false,
+  "askGatedByDefault": true,
+
+  "gates": {
+    "ui-ux-pro-max": "ask",
+    "frontend-design": "ask",
+    "wireframing": "ask",
+    "user-flow-mapping": "ask",
+    "accessibility-testing": "ask",
+    "logo-design": "ask",
+    "architecture": "ask",
+    "domain-slices": "ask",
+    "react-testing": "ask",
+    "agent-coding-standards": "ask",
+    "scott-cc/*": "ask",
+    "superpowers/*": "ask"
+  },
+
+  "coaching": {
+    "primary": "habit-hooks",
+    "reviewSubagent": "habit-hooks-review",
+    "reviewStage": "apply"
+  }
+}
