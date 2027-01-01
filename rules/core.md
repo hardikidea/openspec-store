@@ -29,7 +29,7 @@ Test-first is mandatory on every `apply` stage. No exceptions.
   gate (section 4) passes for `design.md` targets.
 
 Tests live at seams (public interfaces), never against internals. See the
-synced `mattpocock` TDD skill (`skills/mattpocock/tdd/SKILL.md`).
+synced `mattpocock` TDD skill (`skills/mattpocock/tdd/SKILL.md`) and mandatory nullables skill (`skills/import/nullables/SKILL.md`).
 
 ## 3. Mutation testing — `design.md` targets only
 
@@ -80,7 +80,9 @@ habit-hooks is the primary structural coach and runs before any reviewer:
 ## 7. Lazy skill gating
 
 Skills are loaded lazily, never up front. All skills are nullable — none are
-mandated, none are required, and every skill is ask-gated.
+mandated, none are required, and every skill is ask-gated by default. A stage's
+governing rules may require specific skills; such a requirement overrides the
+default nullable stance for that skill within that stage only.
 
 - Only gate the skills a stage actually needs (see `openspec/config.yaml`
   `skillsScope: project` and `opencode.jsonc` skill gates).
@@ -137,3 +139,18 @@ Every change is broken into task groups, each its own green commit:
   and deploys Task Group N. Do not start Task Group N+1.`
 - The plan ends with a validation task group: either a manual check by a human
   or something the agent can run.
+
+## 13. Change artifact placement
+
+Every requirement is a fresh change with its own change-id. Its artifacts
+(proposal.md, spec.md, design.md, tasks.md, change.json) live under
+`artifacts/changes/<change-id>/` in the execution plane (`app-repo`).
+
+- Never write per-change artifacts to `specs/` in `app-repo`. The `specs/`
+  directory is not the apply-stage location for per-change artifacts.
+- Each change-id gets a fresh directory; do not reuse or overwrite another
+  change's directory.
+- When a change is archived, move the whole `<change-id>/` directory from
+  `artifacts/changes/` to `artifacts/archive/<change-id>/`.
+- `artifacts/` is NEVER synced to or from `openspec-store` (control plane is
+  artifact-free).
