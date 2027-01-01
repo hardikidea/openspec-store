@@ -22,6 +22,15 @@ designed
 - <Trade-off accepted and why it is acceptable>
 - <Compatibility or performance consideration>
 
+## Domains
+
+List every domain the change impacts. Mark each as existing or new. Name any new domain the change needs.
+
+| Domain | Existing or New | Notes |
+|--------|-----------------|-------|
+| <domain name> | existing | <bounded context / backend slice / frontend area> |
+| <domain name> | new | <name of new domain needed> |
+
 ## Data Flow & Interfaces
 
 <!-- Replace with a concise flow diagram, state transitions, or key type/API signatures. -->
