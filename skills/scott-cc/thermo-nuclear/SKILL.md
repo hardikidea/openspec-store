@@ -102,7 +102,7 @@ the author explicitly and specifically justifies the exception in the CL descrip
 - Runnable directly via `/scott-cc:thermo-nuclear`, or automatically by the model or an
   orchestrating skill/agent (e.g. review-panel) when a diff's structural surface area
   warrants this lens.
-- Best for files, load-bearing modules with a history of accreted complexity, or
+- Best for legacy files, load-bearing modules with a history of accreted complexity, or
   when the author explicitly wants an unflinching structural pass.
 - Not the right first pass for a small, isolated bug fix with no structural surface area
   — use `review-panel` or `adversarial-reviewer` for that instead.

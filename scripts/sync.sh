@@ -113,6 +113,9 @@ for mm in re.finditer(r"\[([^\]]*)\]\(([^)]+)\)", text):
     link = mm.group(2)
     if link.startswith(("http://", "https://", "mailto:", "#")):
         continue
+    # skip documentation placeholders (example URLs like "link", "url", "path")
+    if link.strip().lower() in ("link", "url", "path", "href", "src", "example", "placeholder"):
+        continue
     # strip anchor/fragment
     link_path = link.split("#", 1)[0].split("?", 1)[0]
     if not link_path:
@@ -161,7 +164,7 @@ PY
   INFO="$(jq -c ".lock.\"$BUMP_SKILL\"" "$LOCK_FILE")"
   NAME="$BUMP_SKILL"; REPO="$(echo "$INFO" | jq -r .repo)"
   REF="$(echo "$INFO" | jq -r .ref)"
-  SRC="$(echo "$INFO" | jq -r .source_path)"
+  SRC="$(echo "$INFO" | jq -r 'if .source_path | type == "array" then .source_path | join(",") else .source_path end')"
   TGT="$(echo "$INFO" | jq -r .target_path)"
   copy_skill "$NAME" "$REPO" "$REF" "$SRC" "$TGT"
   exit 0
@@ -172,7 +175,7 @@ if [[ "$MODE" == "sync" ]]; then
   if ! command -v jq >/dev/null 2>&1; then
     echo "error: jq is required for sync" >&2; exit 1
   fi
-  jq -r '.lock | to_entries[] | "\(.key)\t\(.value.repo)\t\(.value.ref)\t\(.value.source_path)\t\(.value.target_path)"' "$LOCK_FILE" | \
+  jq -r '.lock | to_entries[] | "\(.key)\t\(.value.repo)\t\(.value.ref)\t\(.value.source_path | if type == "array" then join(",") else . end)\t\(.value.target_path)"' "$LOCK_FILE" | \
   while IFS=$'\t' read -r name repo ref src tgt; do
     copy_skill "$name" "$repo" "$ref" "$src" "$tgt"
   done

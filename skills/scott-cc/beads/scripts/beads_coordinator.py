@@ -8,7 +8,7 @@ beads_ownership, reconcile_run). It does not reimplement any invariant those
 modules already enforce: every subcommand parses CLI/JSON input, calls exactly
 one frozen entry point, and folds the returned value or raised error into a
 ``beads.operation-result.v1`` envelope (or, for the original status/recover
-surface, the exact envelope those two subcommands have always used).
+surface, the exact legacy envelope those two subcommands have always used).
 """
 
 from __future__ import annotations
@@ -37,7 +37,7 @@ import reconcile_run
 import schema_runtime
 
 # ---------------------------------------------------------------------------
-# Task-8 surface: status and filesystem-only recover. Unmodified from
+# Legacy Task-8 surface: status and filesystem-only recover. Unmodified from
 # the original dispatcher so external callers see byte-identical output.
 # ---------------------------------------------------------------------------
 

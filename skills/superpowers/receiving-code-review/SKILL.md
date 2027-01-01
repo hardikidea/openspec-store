@@ -117,7 +117,7 @@ Push back when:
 - Reviewer lacks full context
 - Violates YAGNI (unused feature)
 - Technically incorrect for this stack
-- compatibility reasons exist
+- Legacy/compatibility reasons exist
 - Conflicts with your human partner's architectural decisions
 
 **How to push back:**
@@ -177,14 +177,14 @@ State the correction factually and move on.
 
 **Performative Agreement (Bad):**
 ```
-Reviewer: "Remove code"
+Reviewer: "Remove legacy code"
 ❌ "You're absolutely right! Let me remove that..."
 ```
 
 **Technical Verification (Good):**
 ```
-Reviewer: "Remove code"
-✅ "Checking... build target is 10.15+, this API needs 13+. Current impl has wrong bundle ID - fix it or drop pre-13 support?"
+Reviewer: "Remove legacy code"
+✅ "Checking... build target is 10.15+, this API needs 13+. Need legacy for backward compat. Current impl has wrong bundle ID - fix it or drop pre-13 support?"
 ```
 
 **YAGNI (Good):**

@@ -13,7 +13,7 @@
     },
     "scott-cc": {
       "repo": "https://github.com/citadelgrad/scott-cc.git",
-      "ref": "566ab636ae43c3db78e92e74153c78eea45e2239",
+      "ref": "899a8d64b4f6f9886b1695d7f505d8d686048e36",
       "ref_type": "sha",
       "source_path": "skills",
       "target_path": "skills/scott-cc",
@@ -29,9 +29,12 @@
     },
     "ui-ux-pro-max": {
       "repo": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill.git",
-      "ref": "c5bf3c9af7498dd38ffc0cf74b3c244208d42ea6",
+      "ref": "662ee36deaf157f173ec1a0cd791f0540965ce0f",
       "ref_type": "sha",
-      "source_path": ["gallery", "preview"],
+      "source_path": [
+        "gallery",
+        "preview"
+      ],
       "target_path": "skills/ui-ux-pro-max",
       "strip_git": true,
       "note": "UI/design pages only"

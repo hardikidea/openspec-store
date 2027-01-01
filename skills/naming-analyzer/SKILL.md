@@ -247,7 +247,7 @@ setTimeout(callback, ONE_HOUR_IN_MS);
 - Use `should` for decisions: `shouldRender`, `shouldValidate`
 
 ### Mixed Naming Conventions
-**Location**: src/
+**Location**: src/legacy/
 **Issue**: Mix of camelCase and snake_case in JavaScript
 **Recommendation**: Convert all to camelCase for consistency
 

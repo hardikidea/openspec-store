@@ -303,7 +303,7 @@ MongoDB database with Mongoose ODM.
 | File | Purpose | Relevance |
 |------|---------|-----------|
 | src/database.js | DB connection | Main database file |
-| src/old-file.js | code | Was being refactored |
+| src/old-file.js | Legacy code | Was being refactored |
 
 ## Pending Work
 

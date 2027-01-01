@@ -20,7 +20,7 @@ python3 "$INIT_SKILL_DIR/scripts/scaffold.py" doctor
 
 Stop on a nonzero exit; never substitute a template from another installation.
 
-Do not search `$HOME` for a clone named `scott-cc`; installs may live elsewhere, and
+Do not search `$HOME` for a clone named `scott-cc`; marketplace installs may live elsewhere, and
 multiple clones make that lookup ambiguous.
 
 ### git

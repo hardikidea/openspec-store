@@ -8,7 +8,7 @@ The operational skill does not ship the evaluator, evidence adapter, or frozen
 custodian source contracts. Keep those files outside the evaluated-agent mount.
 In an explicit scott-cc source checkout, use
 `evaluation/beads-skill/harness/evaluate_skill.py` for offline validation and
-scoring. The installed `scripts/evaluate_skill.py --help` explains this
+scoring. The legacy installed `scripts/evaluate_skill.py --help` explains this
 boundary; every attempted evaluation operation exits 2 with
 `CUSTODIAN_CHECKOUT_REQUIRED`, without searching or importing neighboring clones.
 

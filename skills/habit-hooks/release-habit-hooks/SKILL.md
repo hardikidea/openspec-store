@@ -6,7 +6,7 @@ description: "Cut a new release of the habit-hooks packages. Use when asked to r
 # Release Habit Hooks
 
 Seven packages ship from this repo: `habit-hooks` (core), `habit-hooks-generic`,
-`habit-hooks-python`, `habit-hooks-typescript`,
+`habit-hooks-python`, `habit-hooks-typescript`, `habit-hooks-php`,
 `habit-hooks-java`, `habit-hooks-ruby`. A `v*` tag
 triggers `.github/workflows/release.yml`, which builds all seven and publishes
 each with `skip-existing: true` — so an unchanged package at an already-published
