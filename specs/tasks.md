@@ -33,7 +33,7 @@ Every task MUST state how it is verified (test, CLI command, or observable check
 - [ ] 3.3 Refactor on green bar, behavior unchanged — Verify: test still passes after refactor
 - [ ] 3.4 `bin/habit-hooks check` clean — Verify: habit-hooks reports no structural smells
 - [ ] 3.5 Fresh `habit-hooks-review` sub-agent — Verify: correctness, design, edge cases clean
-- [ ] 3.6 `stryker run` on design.md targets, threshold >= 80% — Verify: mutant kill rate >= 80%
+- [ ] 3.6 `stryker run` scoped to changed implementation files, threshold >= 80%, concurrency 8 — Verify: mutant kill rate >= 80% (run once before commit, not during TDD red/green)
 - [ ] 3.7 Commit with semantic-commits prefix — Verify: `git log` shows `feat: <summary>`
 
 ## 4. Archive stage

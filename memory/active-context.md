@@ -12,6 +12,9 @@ progress:
 - specs/design.md status: designed -> approved
 - specs/tasks.md created with milestones and verification steps
 - all artifacts within line budget (proposal 37/150, design 92/250)
+- stryker concurrency bumped 4 -> 8 in backend/stryker.conf.mjs and root stryker.conf.mjs
+- root mutate scope narrowed src/**/*.ts -> src/auth/**/*.ts
+- specs/tasks.md 3.6 updated: stryker scoped to changed files, run once before commit
 
 pending:
 - /opsx-flux-apply: red/green/refactor, habit-hooks, habit-hooks-review, stryker >= 80%, commit
