@@ -215,6 +215,15 @@ else
 fi
 
 # ---------------------------------------------------------------------------
+# 9a. Copy bin/openspec CLI from openspec-store
+# ---------------------------------------------------------------------------
+if [[ -f "$STORE_ROOT/bin/openspec" ]]; then
+  cp "$STORE_ROOT/bin/openspec" "$DEST_ABS/bin/openspec"
+  chmod +x "$DEST_ABS/bin/openspec"
+  log "Copied bin/openspec CLI"
+fi
+
+# ---------------------------------------------------------------------------
 # 10. Create .habit-hooks/snooze.json = {} on destination
 # ---------------------------------------------------------------------------
 mkdir -p "$DEST_ABS/.habit-hooks"
