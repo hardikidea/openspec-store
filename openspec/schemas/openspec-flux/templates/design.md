@@ -57,6 +57,7 @@ List every domain the change impacts. Mark each as existing or new. Name any new
 
 - **Risks / Edge Cases:** <concurrency, failure modes, rate limits, or backward-compatibility impact>
 - **Migration / Rollback:** <schema/config migration steps or how to safely revert without data loss>
+- **Deploy order:** Mention only exceptions to the standard backend-before-frontend order. If none, state "no exceptions".
 
 ## Mutation testing (scoped to this design.md target)
 - Runner: stryker (see app-repo/stryker.config.json)
