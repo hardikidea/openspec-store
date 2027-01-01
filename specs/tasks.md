@@ -43,3 +43,7 @@ Every task MUST state how it is verified (test, CLI command, or observable check
 - [ ] 4.3 Move change artifact to `artifacts/archive/<change-id>/` — Verify: artifact exists in archive
 - [ ] 4.4 `openspec validate --all --strict` clean — Verify: validation passes
 - [ ] 4.5 `retro` — environment improvements only, no code changes
+
+## 5. Scaffolding complete (already done)
+
+- [x] 5.1 Approve openspec-flux schema artifacts (proposal, spec, design) and add tasks.md — Verify: git commit debf972 on master
