@@ -83,11 +83,31 @@ lazy_skills:
     gate: ask
 
 stage_skills:
-  proposal: domain-modeling
-  specs: create-spec
-  design: design-story
-  tasks: create-tasks
-  apply: implement
+  proposal:
+    - domain-modeling   # primary: mattpocock/domain-modeling
+    - research          # secondary: mattpocock/research
+    - wayfinder         # secondary: mattpocock/wayfinder
+  specs:
+    - create-spec       # primary: import/create-spec
+    - to-spec           # secondary: mattpocock/to-spec
+    - review-code       # secondary: import/review-code
+  design:
+    - design-story      # primary: import/design-story
+    - architecture      # secondary: import/architecture
+    - thinking-in-systems # secondary: scott-cc/thinking-in-systems
+    - domain-slices     # secondary: import/domain-slices
+  tasks:
+    - create-tasks      # primary: import/create-tasks
+    - to-tickets        # secondary: mattpocock/to-tickets
+    - plan-story-tasks  # secondary: import/plan-story-tasks
+  apply:
+    - implement         # primary: mattpocock/implement
+    - tdd               # secondary: mattpocock/tdd
+    - implement-spec    # secondary: mattpocock/implement-spec
+    - react-testing     # secondary: import/react-testing
+    - agent-coding-standards # secondary: import/agent-coding-standards
+    - habit-hooks-review # secondary: habit-hooks/habit-hooks-review
+    - verification-before-completion # secondary: superpowers/verification-before-completion
 
 coaching:
   primary: habit-hooks
