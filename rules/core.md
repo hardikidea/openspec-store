@@ -174,6 +174,11 @@ Every change is broken into task groups, each its own green commit:
   deployed and reviewed. A task group need not be releasable.
 - Each task is its own green commit. Never split red and green into separate
   tasks/commits.
+- One pre-apply commit may bundle all stage artifacts (proposal.md, spec.md,
+  design.md, tasks.md, change.json) created during propose/spec/design into a
+  single commit before apply begins. This is not a green commit — it contains
+  no implementation code. Apply-stage task groups each get their own green
+  commit as above.
 - When a task group must be live in production before the next one is built,
   end it with a deploy gate task: `- [ ] N.M Deploy gate: a human integrates
   and deploys Task Group N. Do not start Task Group N+1.`
