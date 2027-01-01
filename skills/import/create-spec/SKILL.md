@@ -35,6 +35,6 @@ Check every requirement and scenario against every rule below, and fix each viol
 - Each THEN is observable behavior or change in system state.
 - A requirement's description adds only what its scenarios do not already say.
 - Requirements are sliced to keep each one's scenarios few, so later MODIFIED blocks stay small.
-- The spec describes the product in its own terms, without referring to the legacy Moodle app.
+- The spec describes the product in its own terms, without referring to the app.
 
 Done when a full pass finds no violation.

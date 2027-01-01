@@ -112,7 +112,7 @@ steps for every finding.
 - **Microservices with inconsistent postures** — one service may enforce
   authentication while an internal service trusts all traffic. Audit
   inter-service communication and verify zero-trust within the private network.
-- **Legacy systems without source code** — rely on black-box testing, traffic
+- **Systems without source code** — rely on black-box testing, traffic
   analysis, and configuration review; document reduced coverage explicitly.
 - **Serverless and event-driven** — audit IAM execution roles, event source
   permissions, and ensure sensitive data is not logged to CloudWatch in

@@ -41,7 +41,7 @@ Validate:
 1. **Cited paths resolve.** For every `path/to/file.ts` or `path:line` a doc references, confirm the file exists, the
    line exists, and the reference says what the code says.
 2. **Commands are real.** Scripts and flags a doc tells a human to run (npm scripts) should exist and accept the documented flags. Cross-check against `package.json`.
-3. **Symbols still exist.** Flag names (`marketplaceEnableAiWipEndpointOverride`), env vars, exported types/functions,
+3. **Symbols still exist.** Flag names (`enableAiWipEndpointOverride`), env vars, exported types/functions,
    table/column names a doc names — confirm they're still in the code. Renamed-but-not-in-docs is classic drift.
 4. **Diagrams match structure.** If an architecture/workflow diagram lists components or a request flow, sanity-check
    it against the current directory layout — deleted/renamed components are stale.

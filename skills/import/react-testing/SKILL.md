@@ -41,7 +41,7 @@ it("links to the privacy policy", async () => {
     const screen = await renderFooter();
     assert.equal(
         screen.getByText("Privacy Policy").getAttribute("href"),
-        "https://www.opensesame.com/privacy",
+        "https://example.com/privacy",
     );
 });
 ```
