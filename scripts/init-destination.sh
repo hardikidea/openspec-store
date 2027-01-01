@@ -68,23 +68,23 @@ log "Store ref:   $STORE_REF"
 log "Store root:  $STORE_ROOT"
 
 # ---------------------------------------------------------------------------
-# 2. Create destination directory structure
+# 2. Create destination directory structure (non-destructive)
 # ---------------------------------------------------------------------------
-# Remove any pre-existing symlinks at target paths (mkdir -p fails on them)
+# Replace pre-existing symlinks and empty directories at projection targets.
+# Real directories with content are left untouched — they belong to the
+# destination. Empty directories are replaced with symlinks.
 for target in \
   "$DEST_ABS/.opencode/rules" \
   "$DEST_ABS/.opencode/skills" \
-  "$DEST_ABS/.opencode/commands" \
-  "$DEST_ABS/openspec/schemas/openspec-flux" \
-  "$DEST_ABS/openspec/changes" \
-  "$DEST_ABS/openspec/changes/archive" \
-  "$DEST_ABS/openspec/specs" \
-  "$DEST_ABS/scripts" \
-  "$DEST_ABS/.githooks"; do
-  if [[ -L "$target" ]] || [[ -e "$target" ]]; then
-    rm -rf "$target"
+  "$DEST_ABS/openspec/schemas/openspec-flux"; do
+  if [[ -L "$target" ]]; then
+    rm "$target"
+  elif [[ -d "$target" && -z "$(ls -A "$target" 2>/dev/null)" ]]; then
+    rmdir "$target"
   fi
 done
+
+# Only create directories that don't exist; never wipe destination content.
 mkdir -p "$DEST_ABS/.opencode/rules" \
          "$DEST_ABS/.opencode/skills" \
          "$DEST_ABS/.opencode/commands" \
@@ -101,9 +101,17 @@ log "Directory structure created."
 # 3. Re-project rules (read-only symlink)
 # ---------------------------------------------------------------------------
 if [[ -d "$STORE_ROOT/rules" ]]; then
-  rm -rf "$DEST_ABS/.opencode/rules"
-  ln -s "$(relpath "$DEST_ABS/.opencode/rules" "$STORE_ROOT/rules")" "$DEST_ABS/.opencode/rules"
-  log "Projected rules/ -> .opencode/rules (symlink)"
+  if [[ -L "$DEST_ABS/.opencode/rules" ]]; then
+    rm "$DEST_ABS/.opencode/rules"
+  elif [[ -d "$DEST_ABS/.opencode/rules" && -z "$(ls -A "$DEST_ABS/.opencode/rules" 2>/dev/null)" ]]; then
+    rmdir "$DEST_ABS/.opencode/rules"
+  elif [[ -e "$DEST_ABS/.opencode/rules" && ! -L "$DEST_ABS/.opencode/rules" ]]; then
+    warn "skipping rules projection — $DEST_ABS/.opencode/rules already exists as a real file/directory"
+  fi
+  if [[ ! -e "$DEST_ABS/.opencode/rules" ]]; then
+    ln -s "$(relpath "$DEST_ABS/.opencode/rules" "$STORE_ROOT/rules")" "$DEST_ABS/.opencode/rules"
+    log "Projected rules/ -> .opencode/rules (symlink)"
+  fi
 fi
 
 # ---------------------------------------------------------------------------
@@ -115,7 +123,10 @@ if [[ -d "$STORE_ROOT/skills" ]]; then
     name="$(basename "$skill_dir")"
     link="$DEST_ABS/.opencode/skills/$name"
     if [[ -L "$link" ]]; then rm "$link"; fi
-    if [[ -e "$link" ]]; then rm -rf "$link"; fi
+    if [[ -e "$link" && ! -L "$link" ]]; then
+      warn "skipping skill '$name' — $link already exists as a real file/directory"
+      continue
+    fi
     ln -s "$(relpath "$link" "$skill_dir")" "$link"
   done
   log "Projected skills/ -> .opencode/skills (symlinks)"
@@ -125,9 +136,17 @@ fi
 # 5. Re-project schemas/openspec-flux (read-only symlink)
 # ---------------------------------------------------------------------------
 if [[ -d "$STORE_ROOT/openspec/schemas/openspec-flux" ]]; then
-  rm -rf "$DEST_ABS/openspec/schemas/openspec-flux"
-  ln -s "$(relpath "$DEST_ABS/openspec/schemas/openspec-flux" "$STORE_ROOT/openspec/schemas/openspec-flux")" "$DEST_ABS/openspec/schemas/openspec-flux"
-  log "Projected openspec/schemas/openspec-flux -> openspec/schemas/openspec-flux (symlink)"
+  if [[ -L "$DEST_ABS/openspec/schemas/openspec-flux" ]]; then
+    rm "$DEST_ABS/openspec/schemas/openspec-flux"
+  elif [[ -d "$DEST_ABS/openspec/schemas/openspec-flux" && -z "$(ls -A "$DEST_ABS/openspec/schemas/openspec-flux" 2>/dev/null)" ]]; then
+    rmdir "$DEST_ABS/openspec/schemas/openspec-flux"
+  elif [[ -e "$DEST_ABS/openspec/schemas/openspec-flux" && ! -L "$DEST_ABS/openspec/schemas/openspec-flux" ]]; then
+    warn "skipping schema projection — $DEST_ABS/openspec/schemas/openspec-flux already exists as a real file/directory"
+  fi
+  if [[ ! -e "$DEST_ABS/openspec/schemas/openspec-flux" ]]; then
+    ln -s "$(relpath "$DEST_ABS/openspec/schemas/openspec-flux" "$STORE_ROOT/openspec/schemas/openspec-flux")" "$DEST_ABS/openspec/schemas/openspec-flux"
+    log "Projected openspec/schemas/openspec-flux -> openspec/schemas/openspec-flux (symlink)"
+  fi
 fi
 
 # ---------------------------------------------------------------------------
