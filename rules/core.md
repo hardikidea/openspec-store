@@ -88,10 +88,35 @@ and none are loaded up front.
 - When a skill is loaded, it is lazy-loaded and `ask`-gated — never loaded up front.
 - `ui-ux-pro-max`, `frontend-design`, `wireframing`, `user-flow-mapping`,
   `accessibility-testing`, `logo-design`, `architecture`, `domain-slices`,
-  `react-testing`, `agent-coding-standards` are all ask-gated.
+  `react-testing`, `agent-coding-standards`, `nullables`, `security`,
+  `create-spec`, `design-story`, `create-tasks`, `review-code`,
+  `documentation-review`, `plan-story-tasks`, `threat-modeling`,
+  `semantic-commits`, `static-application-security-testing`,
+  `dependency-scanning`, `dependency-updater`, `tighten`, `make-the-change-easy`
+  are all ask-gated (import/ namespace).
+- `domain-modeling`, `implement`, `implement-spec`, `tdd`, `to-spec`,
+  `to-tickets`, `code-review`, `codebase-design`, `prototype`, `research`,
+  `wayfinder`, `retro`, `triage`, `diagnosing-bugs`, `grill-with-docs`,
+  `improve-codebase-architecture`, `pr`, `wizard`, `ask-matt` are all
+  ask-gated (mattpocock/ namespace).
+- `habit-hooks-review`, `habit-hooks-prompting`, `writing-docs`,
+  `release-habit-hooks` are all ask-gated (habit-hooks/ namespace).
+- `acceptance-criteria`, `adversarial-reviewer`, `beads`, `c4-diagram`,
+  `concurrency-atomicity`, `context-file-optimizer`, `delegate-first`,
+  `emergent-behavior`, `google-standard`, `grill-me`, `init`,
+  `karpathy-guidelines`, `pas-pipeline`, `polyglot-idiom`,
+  `property-based-testing`, `reck-factory`, `skillopt-sleep-learned`,
+  `subtractive-review`, `tdd`, `thermo-nuclear`, `thinking-in-systems`,
+  `verified-implementation`, `writing-about-engineering`,
+  `writing-skills-excellence` are all ask-gated (scott-cc/ namespace).
+- `brainstorming`, `diagnosing-superpowers`, `dispatching-parallel-agents`,
+  `executing-plans`, `finishing-a-development-branch`, `receiving-code-review`,
+  `requesting-code-review`, `subagent-driven-development`,
+  `systematic-debugging`, `test-driven-development`, `using-git-worktrees`,
+  `using-superpowers`, `verification-before-completion`, `writing-plans`,
+  `writing-skills` are all ask-gated (superpowers/ namespace).
 - Coaching/review: `habit-hooks` then a fresh `habit-hooks-review` sub-agent in
   `apply`.
-- Cross-cutting review skills (`scott-cc/*`, `superpowers/*`) are `ask`-gated.
 
 ## 8. Mandatory nullables skill
 

@@ -84,30 +84,47 @@ lazy_skills:
 
 stage_skills:
   proposal:
-    - domain-modeling   # primary: mattpocock/domain-modeling
-    - research          # secondary: mattpocock/research
-    - wayfinder         # secondary: mattpocock/wayfinder
-  specs:
-    - create-spec       # primary: import/create-spec
-    - to-spec           # secondary: mattpocock/to-spec
-    - review-code       # secondary: import/review-code
-  design:
-    - design-story      # primary: import/design-story
-    - architecture      # secondary: import/architecture
+    - domain-modeling     # primary: mattpocock/domain-modeling
+    - research            # secondary: mattpocock/research
+    - wayfinder           # secondary: mattpocock/wayfinder
+    - brainstorming       # secondary: superpowers/brainstorming
     - thinking-in-systems # secondary: scott-cc/thinking-in-systems
-    - domain-slices     # secondary: import/domain-slices
+  specs:
+    - create-spec         # primary: import/create-spec
+    - to-spec             # secondary: mattpocock/to-spec
+    - review-code         # secondary: import/review-code
+    - acceptance-criteria # secondary: scott-cc/acceptance-criteria
+    - c4-diagram          # secondary: scott-cc/c4-diagram
+  design:
+    - design-story        # primary: import/design-story
+    - architecture        # secondary: import/architecture
+    - thinking-in-systems # secondary: scott-cc/thinking-in-systems
+    - domain-slices       # secondary: import/domain-slices
+    - c4-diagram          # secondary: scott-cc/c4-diagram
+    - codebase-design     # secondary: mattpocock/codebase-design
+    - wireframing         # secondary: import/wireframing
+    - frontend-design     # secondary: import/frontend-design
   tasks:
-    - create-tasks      # primary: import/create-tasks
-    - to-tickets        # secondary: mattpocock/to-tickets
-    - plan-story-tasks  # secondary: import/plan-story-tasks
+    - create-tasks        # primary: import/create-tasks
+    - to-tickets          # secondary: mattpocock/to-tickets
+    - plan-story-tasks    # secondary: import/plan-story-tasks
+    - writing-plans       # secondary: superpowers/writing-plans
   apply:
-    - implement         # primary: mattpocock/implement
-    - tdd               # secondary: mattpocock/tdd
-    - implement-spec    # secondary: mattpocock/implement-spec
-    - react-testing     # secondary: import/react-testing
-    - agent-coding-standards # secondary: import/agent-coding-standards
-    - habit-hooks-review # secondary: habit-hooks/habit-hooks-review
+    - implement                  # primary: mattpocock/implement
+    - tdd                        # secondary: mattpocock/tdd
+    - implement-spec             # secondary: mattpocock/implement-spec
+    - react-testing              # secondary: import/react-testing
+    - agent-coding-standards     # secondary: import/agent-coding-standards
+    - habit-hooks-review         # secondary: habit-hooks/habit-hooks-review
     - verification-before-completion # secondary: superpowers/verification-before-completion
+    - code-review                # secondary: mattpocock/code-review
+    - test-driven-development    # secondary: superpowers/test-driven-development
+    - systematic-debugging       # secondary: superpowers/systematic-debugging
+    - nullables                  # secondary: import/nullables (mandatory for I/O)
+    - security                   # secondary: import/security
+    - property-based-testing     # secondary: scott-cc/property-based-testing
+    - executing-plans            # secondary: superpowers/executing-plans
+    - finishing-a-development-branch # secondary: superpowers/finishing-a-development-branch
 
 coaching:
   primary: habit-hooks
