@@ -530,12 +530,35 @@ EOF
           exit 0
         fi
         for action in $action_names; do
+          # Extract the block for this action using Python: from the action's
+          # 4-space name line up to (but not including) the next 4-space action
+          # name or a less-indented sibling. Prevents greedy bleed into other actions.
+          block=$(python3 - "$CONFIG" "$action" <<'PY'
+import sys, re
+config_path, action = sys.argv[1], sys.argv[2]
+with open(config_path) as f:
+    lines = f.readlines()
+start = None
+for i, line in enumerate(lines):
+    if re.match(rf'^    {re.escape(action)}:', line):
+        start = i
+        break
+if start is None:
+    sys.exit(0)
+for j in range(start + 1, len(lines)):
+    # Stop at next 4-space action name or at 2-space 'actions:' key
+    if re.match(r'^    [a-zA-Z0-9_-]+:', lines[j]) or re.match(r'^  [a-zA-Z0-9_-]+:', lines[j]):
+        break
+for line in lines[start:j]:
+    print(line, end='')
+PY
+)
           # Extract title
-          title=$(sed -n "/^[[:space:]]\{4\}$action:/,/^[[:space:]]{0,3}[^[:space:]]/p" "$CONFIG" | grep -E '^[[:space:]]+title:' | head -1 | sed 's/.*title:[[:space:]]*//')
+          title=$(echo "$block" | grep -E '^[[:space:]]+title:' | head -1 | sed 's/.*title:[[:space:]]*//')
           # Extract triggers (hooks)
-          triggers=$(sed -n "/^[[:space:]]\{4\}$action:/,/^[[:space:]]{0,3}[^[:space:]]/p" "$CONFIG" | grep -E '^\s+- hook:' | sed 's/.*- hook:[[:space:]]*//' | tr '\n' ' ')
+          triggers=$(echo "$block" | grep -E '^\s+- hook:' | sed 's/.*- hook:[[:space:]]*//' | tr '\n' ' ')
           # Extract mode
-          mode=$(sed -n "/^[[:space:]]\{4\}$action:/,/^[[:space:]]{0,3}[^[:space:]]/p" "$CONFIG" | grep -E '^[[:space:]]+mode:' | head -1 | sed 's/.*mode:[[:space:]]*//')
+          mode=$(echo "$block" | grep -E '^[[:space:]]+mode:' | head -1 | sed 's/.*mode:[[:space:]]*//')
           # Filter by hook if specified
           if [[ -n "$hook_filter" ]]; then
             match=0
