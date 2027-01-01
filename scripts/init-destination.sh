@@ -76,6 +76,7 @@ log "Store root:  $STORE_ROOT"
 for target in \
   "$DEST_ABS/.opencode/rules" \
   "$DEST_ABS/.opencode/skills" \
+  "$DEST_ABS/.opencode/commands" \
   "$DEST_ABS/openspec/schemas/openspec-flux"; do
   if [[ -L "$target" ]]; then
     rm "$target"
@@ -87,7 +88,6 @@ done
 # Only create directories that don't exist; never wipe destination content.
 mkdir -p "$DEST_ABS/.opencode/rules" \
          "$DEST_ABS/.opencode/skills" \
-         "$DEST_ABS/.opencode/commands" \
          "$DEST_ABS/openspec/schemas/openspec-flux" \
          "$DEST_ABS/openspec/changes" \
          "$DEST_ABS/openspec/changes/archive" \
@@ -150,11 +150,21 @@ if [[ -d "$STORE_ROOT/openspec/schemas/openspec-flux" ]]; then
 fi
 
 # ---------------------------------------------------------------------------
-# 6. Copy commands (read-only files, not symlinked — commands are dest-local)
+# 6. Project commands (read-only symlink — commands are dest-managed but
+#    sourced from openspec-store)
 # ---------------------------------------------------------------------------
 if [[ -d "$STORE_ROOT/.opencode/commands" ]]; then
-  cp -r "$STORE_ROOT/.opencode/commands/." "$DEST_ABS/.opencode/commands/" 2>/dev/null || true
-  log "Copied .opencode/commands/"
+  if [[ -L "$DEST_ABS/.opencode/commands" ]]; then
+    rm "$DEST_ABS/.opencode/commands"
+  elif [[ -d "$DEST_ABS/.opencode/commands" && -z "$(ls -A "$DEST_ABS/.opencode/commands" 2>/dev/null)" ]]; then
+    rmdir "$DEST_ABS/.opencode/commands"
+  elif [[ -e "$DEST_ABS/.opencode/commands" && ! -L "$DEST_ABS/.opencode/commands" ]]; then
+    warn "skipping commands projection — $DEST_ABS/.opencode/commands already exists as a real file/directory"
+  fi
+  if [[ ! -e "$DEST_ABS/.opencode/commands" ]]; then
+    ln -s "$(relpath "$DEST_ABS/.opencode/commands" "$STORE_ROOT/.opencode/commands")" "$DEST_ABS/.opencode/commands"
+    log "Projected .opencode/commands -> openspec-store/.opencode/commands (symlink)"
+  fi
 fi
 
 # ---------------------------------------------------------------------------
