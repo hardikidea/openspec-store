@@ -179,25 +179,31 @@ if [[ "$MODE" == "sync" ]]; then
 fi
 
 # Validation (always run in sync/check; required in check)
-echo "validating SKILL.md frontmatter + relative links under $SKILLS_DIR ..."
-if validate_skill_md "$SKILLS_DIR"; then
-  echo "OK: all SKILL.md frontmatter valid, no broken relative links"
+if [[ -d "$SKILLS_DIR" ]]; then
+  echo "validating SKILL.md frontmatter + relative links under $SKILLS_DIR ..."
+  if validate_skill_md "$SKILLS_DIR"; then
+    echo "OK: all SKILL.md frontmatter valid, no broken relative links"
+  else
+    echo "FAIL: invalid SKILL.md fixture(s) found" >&2
+    exit 1
+  fi
+
+  # Idempotency self-test: running --check again must exit 0 with no changes.
+  if [[ "$MODE" == "check" ]]; then
+    BEFORE="$(find "$SKILLS_DIR" -type f | sort | sha256sum)"
+    validate_skill_md "$SKILLS_DIR" >/dev/null
+    AFTER="$(find "$SKILLS_DIR" -type f | sort | sha256sum)"
+    if [[ "$BEFORE" != "$AFTER" ]]; then
+      echo "FAIL: --check modified the skills tree (not idempotent)" >&2; exit 1
+    fi
+    echo "OK: --check is idempotent"
+  fi
 else
-  echo "FAIL: invalid SKILL.md fixture(s) found" >&2
-  exit 1
+  echo "warn: skills directory not found at $SKILLS_DIR (skills projected to .opencode/skills/ in destination repos)"
 fi
 
-# Idempotency self-test: running --check again must exit 0 with no changes.
+# Validate schema.yaml structure (docs artifacts contract) — always run in --check
 if [[ "$MODE" == "check" ]]; then
-  BEFORE="$(find "$SKILLS_DIR" -type f | sort | sha256sum)"
-  validate_skill_md "$SKILLS_DIR" >/dev/null
-  AFTER="$(find "$SKILLS_DIR" -type f | sort | sha256sum)"
-  if [[ "$BEFORE" != "$AFTER" ]]; then
-    echo "FAIL: --check modified the skills tree (not idempotent)" >&2; exit 1
-  fi
-  echo "OK: --check is idempotent"
-
-  # Validate schema.yaml structure (docs artifacts contract)
   SCHEMA_FILE="$STORE_ROOT/openspec/schemas/openspec-flux/schema.yaml"
   if [[ -f "$SCHEMA_FILE" ]]; then
     schema_fail=0
