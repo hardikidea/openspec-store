@@ -61,7 +61,7 @@ command_has_server_id() {
 }
 
 # Confirm a PID has this session's per-start instance id, not just a familiar
-# process name. Ambiguous or legacy metadata fails closed as stale_pid.
+# process name. Ambiguous metadata fails closed as stale_pid.
 is_brainstorm_server() {
   kill -0 "$1" 2>/dev/null || return 1
   local expected_id

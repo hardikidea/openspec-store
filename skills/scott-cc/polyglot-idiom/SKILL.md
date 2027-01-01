@@ -1,7 +1,7 @@
 ---
 name: polyglot-idiom
 description: >-
-  Use when a diff, branch, or PR touches Java, C++, C#, Ruby, or PHP code and needs
+  Use when a diff, branch, or PR touches Java, C++, C#, Ruby code and needs
   per-language idiom and code-review checkpoints, grounded in the language-checkpoint
   reference tables of the Gemini "Code Quality Review Research" PDF. Deliberately
   excludes Python, TypeScript/JavaScript, Go, Rust, and Swift, which have
@@ -11,20 +11,20 @@ description: >-
 license: MIT
 metadata:
   category: technique
-  triggers: [code-review, java, c++, csharp, ruby, php, polyglot]
+  triggers: [code-review, java, c++, csharp, ruby, polyglot]
 disable-model-invocation: true
 ---
 
 # Polyglot Idiom Review
 
-This skill applies idiom and architecture checkpoints for five languages that do not
-have a dedicated `*-simplifier` skill: **Java, C++, C#, Ruby, and PHP**. It is grounded
+This skill applies idiom and architecture checkpoints for four languages that do not
+have a dedicated `*-simplifier` skill: **Java, C++, C#, Ruby**. It is grounded
 in the per-language "Code Review Checkpoints and Idioms" sections of the Gemini deep-research
 PDF `Code Quality Review Research - Google Docs.pdf`.
 
 ## Scope Boundary
 
-**In scope:** Java, C++, C#, Ruby, PHP only.
+**In scope:** Java, C++, C#, Ruby only.
 
 **Out of scope:** Python, TypeScript/JavaScript, Go, Rust, and Swift. These languages
 have dedicated `python-simplifier`, `typescript-simplifier`, `go-simplifier`,
@@ -41,9 +41,9 @@ matching simplifier skill instead of proceeding here.
 - It is a checklist reviewer, not a structural-doctrine reviewer (unlike thermo-nuclear)
   and not a code-health-bar reviewer (unlike google-standard). It exists to fill the
   idiom-coverage gap for languages this plugin otherwise has no dedicated eyes on.
-- This skill can be invoked automatically by the model, or by another orchestrating
-  skill or agent (e.g. review-panel), whenever a diff touches Java, C++, C#, Ruby, or
-  PHP — it is not limited to explicit invocation via its slash command, though that
+it can be invoked automatically by the model, or by another orchestrating
+  skill or agent (e.g. review-panel), whenever a diff touches Java, C++, C#, Ruby,
+  it is not limited to explicit invocation via its slash command, though that
   remains available for a standalone pass.
 
 ## Per-Language Checkpoints
@@ -113,21 +113,6 @@ with plain old Ruby objects (POROs).
 - **Idiomatic Enumerable patterns** — favor built-in `Enumerable` methods (`map`,
   `select`, `reduce`, `flat_map`) over manual `each` loop constructs.
 
-### PHP
-
-Modern PHP (8.2+) is a strongly typed, class-based object-oriented platform; modern
-frameworks (Symfony, Laravel) follow Domain-Driven Design with DI containers,
-attribute-based routing, and explicit object mappers.
-
-- **Strict type declarations** — every PHP file must begin with
-  `declare(strict_types=1);`; parameters, return values, and class properties need
-  explicit type declarations.
-- **Compliance with PSR standards** — enforce PSR-12 (formatting), PSR-4 (autoloading),
-  and PSR-7 (HTTP message interfaces) as applicable.
-- **DTO hydration** — reject unsafe raw `$_GET`/`$_POST` parsing; requests must be
-  validated and hydrated into strongly typed DTOs.
-- **Separation of legacy procedural code** — block legacy procedural patterns, global
-  variables (`global $db`), or inline execution scripts from entering modern code.
 
 ## Review Process
 
@@ -158,15 +143,15 @@ attribute-based routing, and explicit object mappers.
 ## When to Use
 
 - Runnable directly via `/scott-cc:polyglot-idiom`, or automatically by the model or an
-  orchestrating skill/agent (e.g. review-panel) when a diff touches one of its five
+  orchestrating skill/agent (e.g. review-panel) when a diff touches one of its four
   in-scope languages.
-- Use for Java, C++, C#, Ruby, or PHP code specifically.
+- Use for Java, C++, C#, Ruby code specifically.
 - For Python, TypeScript/JavaScript, Go, Rust, or Swift, use the matching dedicated
   `*-simplifier` skill instead.
 
 ## Limitations
 
-- Covers exactly five languages (Java, C++, C#, Ruby, PHP). It is not a general-purpose
+- Covers exactly four languages (Java, C++, C#, Ruby). It is not a general-purpose
   reviewer for any language outside that list.
 - Grounded in the Gemini deep-research PDF's language-checkpoint tables as captured on
   2026-07-31 — a secondary-research source, not each language's own official style guide.

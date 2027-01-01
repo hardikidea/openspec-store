@@ -29,9 +29,9 @@ function row(status: string, id: string, replacement = "", era = ""): string {
 test("parses taxonomy fields by header name", () => {
   const styles = parseStylesCSV([
     headers.join(","),
-    row("deprecated", "legacy-layout", "landing"),
+    row("deprecated", "standard-layout", "landing"),
   ].join("\n"));
-  assert.equal(styles[0].styleId, "legacy-layout");
+  assert.equal(styles[0].styleId, "standard-layout");
   assert.equal(styles[0].status, "deprecated");
   assert.equal(styles[0].replacementDomain, "landing");
   assert.equal(styles[0].replacementId, "Hero + CTA");
@@ -42,7 +42,7 @@ test("gallery defaults to active and exposes explicit status views", () => {
     headers.join(","),
     row("active", "active-style"),
     row("supplemental", "candidate-style"),
-    row("deprecated", "legacy-style", "landing"),
+    row("deprecated", "standard-style", "landing"),
   ].join("\n"));
   assert.deepEqual(filterStyles(styles, DEFAULT_FILTERS).map((s) => s.styleId), [
     "active-style",
@@ -84,7 +84,7 @@ test("changing status clears only unavailable type and complexity filters", () =
     headers.join(","),
     row("active", "liquid-glass"),
     row("supplemental", "mobile-style"),
-    row("deprecated", "legacy-layout", "landing"),
+    row("deprecated", "standard-layout", "landing"),
   ].join("\n"));
   styles[0].type = "Platform/Material";
   styles[0].complexity = "High";
@@ -100,7 +100,7 @@ test("changing status clears only unavailable type and complexity filters", () =
   const general = { ...supplemental, type: "General" };
   const deprecated = withStatusFilter(styles, general, "deprecated");
   assert.deepEqual(deprecated, { ...general, status: "deprecated", complexity: "" });
-  assert.deepEqual(filterStyles(styles, deprecated).map((s) => s.styleId), ["legacy-layout"]);
+  assert.deepEqual(filterStyles(styles, deprecated).map((s) => s.styleId), ["standard-layout"]);
   assert.deepEqual(withStatusFilter(styles, filters, ""), { ...filters, status: "" });
 });
 
