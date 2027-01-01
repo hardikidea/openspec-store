@@ -82,6 +82,13 @@ lazy_skills:
     load_mode: lazy
     gate: ask
 
+stage_skills:
+  proposal: domain-modeling
+  specs: create-spec
+  design: design-story
+  tasks: create-tasks
+  apply: implement
+
 coaching:
   primary: habit-hooks
   review_sub_agent: habit-hooks-review
