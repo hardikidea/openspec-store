@@ -1,0 +1,19 @@
+# Playground checkout reference — OpenSpec upstream repository
+# This checkout mirrors the canonical OpenSpec spec and CLI behavior.
+# Use this as the reference before making any change to scratchpad rules.
+
+repository:
+  url: "git@github.com:Fission-AI/OpenSpec.git"
+  ref: "44db134422e9a8e730e00a5c789a6b7d23a57027"   # pinned SHA, resolved from HEAD
+  ref_type: "sha"
+  checkout_path: ".opencode/playground/checkout"
+
+purpose:
+  - Reference the upstream OpenSpec docs and CLI contract before editing scratchpad rules.
+  - Validate that any proposed change aligns with the published OpenSpec specification.
+  - Prevent speculative changes that deviate from the documented behavior.
+
+rule_of_thumb:
+  - When working with scratchpad: first review this playground checkout reference.
+  - Then implement changes deterministically — no speculative behavior.
+  - Every change must map to a documented OpenSpec command, schema field, or lifecycle hook.

@@ -9,13 +9,14 @@ Pinned SHAs, no floating refs. All rule/skill/schema changes originate here.
 | Step | Command |
 | ---- | ------- |
 | 1️⃣ Clone | `git clone ... && cd openspec-store` |
-| 2️⃣ Sync skills | `bash scripts/sync.sh` |
-| 3️⃣ Verify | `bash scripts/sync.sh --check` |
-| 4️⃣ Bump skill | `bash scripts/sync.sh --bump <skill-name>` |
-| 5️⃣ Init destination | `bash scripts/init-destination.sh <dest> [sha]` |
-| 6️⃣ Promote | `./scripts/promote.sh --from specs/spec.md --change-id <id>` |
+| 2️⃣ Store setup | `./bin/openspec store setup` (creates .openspec-store/store.yaml + openspec/config.yaml) |
+| 3️⃣ Sync skills | `bash scripts/sync.sh` |
+| 4️⃣ Verify | `bash scripts/sync.sh --check` |
+| 5️⃣ Bump skill | `bash scripts/sync.sh --bump <skill-name>` |
+| 6️⃣ Init destination | `bash scripts/init-destination.sh <dest> [sha]` |
+| 7️⃣ Promote | `./scripts/promote.sh --from specs/spec.md --change-id <id>` |
 
-![Steps](https://img.shields.io/badge/setup-6%20steps-blue)
+![Steps](https://img.shields.io/badge/setup-7%20steps-blue)
 ![Prereqs](https://img.shields.io/badge/prereqs-4-green)
 
 ---
@@ -69,7 +70,7 @@ re-syncs that skill.
 bash scripts/init-destination.sh <dest-repo-path> [store-ref-sha]
 ```
 
-Re-projects read-only artifacts (`rules/`, `skills/`, `schemas/openspec-flux/`),
+Re-projects read-only artifacts (`rules/`, `skills/`, `openspec/schemas/openspec-flux/`),
 copies commands, installs the pre-commit guard, and installs dependencies.
 
 ## 6️⃣ Promote a change (execution plane → control plane)

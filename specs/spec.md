@@ -63,11 +63,11 @@ The system SHALL scope mutation testing to design.md targets only.
 
 ## Contracts / interfaces
 
-- `schemas/openspec-flux/schema.yaml` — schema definition with stages, budgets, skills, guards
-- `schemas/openspec-flux/templates/proposal.md` — proposal template (≤150 lines)
-- `schemas/openspec-flux/templates/spec.md` — spec template (contracts/interfaces only)
-- `schemas/openspec-flux/templates/design.md` — design template (≤250 lines)
-- `schemas/openspec-flux/templates/tasks.md` — tasks template
+- `openspec/schemas/openspec-flux/schema.yaml` — schema definition with stages, budgets, skills, guards
+- `openspec/schemas/openspec-flux/templates/proposal.md` — proposal template (≤150 lines)
+- `openspec/schemas/openspec-flux/templates/spec.md` — spec template (contracts/interfaces only)
+- `openspec/schemas/openspec-flux/templates/design.md` — design template (≤250 lines)
+- `openspec/schemas/openspec-flux/templates/tasks.md` — tasks template
 - `rules/core.md` — governance rules
 
 ## Out of scope

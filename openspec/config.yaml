@@ -1,0 +1,53 @@
+# openspec-store / openspec/config.yaml
+# Control Plane OpenSpec configuration (store-only mode).
+# Declares the schema and store identity for this OpenSpec store.
+# All rules, skills, and schemas originate here and are projected
+# read-only into destination repos via scripts/sync.sh.
+
+schema: openspec-flux
+store: openspec-store
+skillsScope: project
+
+context:
+  repo: openspec-store
+  plane: control
+  # upstream_ref: pinned SHA of the OpenSpec spec this store aligns with
+  # (the store itself is the source of truth; destination repos reference
+  #  this store via store_repo + store_ref = store commit SHA)
+  upstream_ref: 44db134422e9a8e730e00a5c789a6b7d23a57027   # Fission-AI/OpenSpec pinned SHA
+
+rules:
+  source: rules/core.md
+  enforced_by:
+    - ci: .github/workflows/drift-check.yml
+    - pre_commit: .githooks/pre-commit
+  budgets:
+    proposal.md_max_lines: 150
+    design.md_max_lines: 250
+
+lifecycle:
+  # Six built-in hooks (per OpenSpec docs lifecycle-actions):
+  # change.create.before, change.create.completed,
+  # change.apply.before, change.apply.completed,
+  # change.archive.before, change.archive.completed
+  # Modes: auto (run without asking) | suggest (offer and wait)
+  actions:
+    habit-hooks-gate:
+      title: "Enforce habit-hooks before apply"
+      instructions: "Before apply, confirm habit-hooks is clean and no unapproved snoozes exist."
+      triggers:
+        - hook: change.apply.before
+          mode: suggest
+    archive-preflight:
+      title: "Preflight check before archive"
+      instructions: "Run openspec validate --all --strict before archiving a change."
+      triggers:
+        - hook: change.archive.before
+          mode: suggest
+    change-created:
+      title: "Change created reminder"
+      instructions: "A new change was created. Add artifacts under openspec/changes/<change-id>/ per the schema."
+      triggers:
+        - hook: change.create.completed
+          mode: auto
+

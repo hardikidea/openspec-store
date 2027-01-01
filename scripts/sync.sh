@@ -196,6 +196,23 @@ if [[ "$MODE" == "check" ]]; then
     echo "FAIL: --check modified the skills tree (not idempotent)" >&2; exit 1
   fi
   echo "OK: --check is idempotent"
+
+  # Validate schema.yaml structure (docs artifacts contract)
+  SCHEMA_FILE="$STORE_ROOT/openspec/schemas/openspec-flux/schema.yaml"
+  if [[ -f "$SCHEMA_FILE" ]]; then
+    schema_fail=0
+    grep -qE 'name: openspec-flux' "$SCHEMA_FILE" || { echo "FAIL: schema missing name: openspec-flux" >&2; schema_fail=1; }
+    grep -qE 'artifacts:' "$SCHEMA_FILE" || { echo "FAIL: schema missing artifacts section" >&2; schema_fail=1; }
+    for artifact in proposal specs design apply archive; do
+      grep -qE "id: $artifact" "$SCHEMA_FILE" || { echo "FAIL: schema missing artifact: $artifact" >&2; schema_fail=1; }
+    done
+    if [[ "$schema_fail" -ne 0 ]]; then
+      echo "FAIL: schema.yaml structure invalid (docs artifacts contract)" >&2; exit 1
+    fi
+    echo "OK: schema.yaml structure valid (docs artifacts contract)"
+  else
+    echo "warn: schema.yaml not found at $SCHEMA_FILE" >&2
+  fi
 fi
 
 exit 0

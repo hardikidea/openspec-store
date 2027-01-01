@@ -59,7 +59,7 @@ UI React components (Next.js / Tailwind): `GalleryGrid`, `StyleCard`, `StylePrev
 
 - `opencode.jsonc`: `ui-ux-pro-max/*` -> `ask` (all five skill packs gated; singular `permission` table). MCP disabled by default.
 - `openspec/config.yaml`: lazy-load `ui-ux-pro-max` only when `design.md` targets UI/design pages; single `stack` block, per-stage line caps.
-- `openspec-store/schemas/openspec-flux/schema.yaml`: `design.required_skills` includes `ui-ux-pro-max`.
+- `openspec-store/openspec/schemas/openspec-flux/schema.yaml`: `design.required_skills` includes `ui-ux-pro-max`.
 
 ## Notes
 

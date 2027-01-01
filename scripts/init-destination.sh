@@ -1,79 +1,216 @@
 #!/usr/bin/env bash
-# init-destination.sh — one-click: configure a destination repo from openspec-store
-# Maps every skill in openspec-store/skills/ to the destination as a read-only symlink/projection.
-# Usage: ./scripts/init-destination.sh <dest-repo-path> [store-ref-sha]
+# init-destination.sh — replicate openspec-store into any destination repo.
+#
+# Makes openspec-store the single source of truth. A destination repo gets
+# read-only projections of rules, skills, schemas, and commands, plus a pinned
+# store_ref so it can be re-synced deterministically later.
+#
+# Usage:
+#   ./scripts/init-destination.sh <dest-repo-path> [store-ref-sha]
+#
+# Examples:
+#   ./scripts/init-destination.sh ../my-app-repo
+#   ./scripts/init-destination.sh ../my-app-repo 25c512f83c9bcb7cf0a815174fa5de4d1665e3a44ebd6cb62ad68df97a225869
+#
 set -euo pipefail
 
 DEST="${1:?destination repo path required}"
-STORE_REF="${2:-c840041c7c023a691bc05e5fdba40438d56bf8e7}"
-STORE_URL="$(git remote get-url origin 2>/dev/null || echo "https://github.com/<org>/openspec-store.git")"
+STORE_REF="${2:-}"
 STORE_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+LOCK_FILE="$STORE_ROOT/lock.json"
 
-# 1. Validate destination is a git repo
-[ -d "$DEST/.git" ] || { echo "error: $DEST is not a git repo" >&2; exit 1; }
+# ---------------------------------------------------------------------------
+# Helpers
+# ---------------------------------------------------------------------------
+log()  { echo "[init-destination] $*"; }
+warn() { echo "[init-destination] warn: $*" >&2; }
+err()  { echo "[init-destination] error: $*" >&2; exit 1; }
 
-# 2. Re-project read-only artifacts from openspec-store@store_ref into destination
-#    Uses the destination repo's scripts/sync.sh with OPENSPEC_SYNC=1; requires store_repo configured.
-#    Falls back to a sibling opsx-sample-store-repo/scripts/sync.sh only if the
-#    destination does not have its own sync script.
-DEST_REL="$(cd "$DEST" && pwd)"
-APP_REPO_SCRIPT="$DEST/scripts/sync.sh"
-if [[ ! -x "$APP_REPO_SCRIPT" ]]; then
-  APP_REPO_SCRIPT="$STORE_ROOT/../opsx-sample-store-repo/scripts/sync.sh"
-fi
-if [ -x "$APP_REPO_SCRIPT" ]; then
-  OPENSPEC_SYNC=1 bash "$APP_REPO_SCRIPT" \
-    --store-ref "$STORE_REF" \
-    --store-repo "$STORE_URL" || true
-else
-  echo "warn: opsx-sample-store-repo/scripts/sync.sh not found; skipping projected re-projection" >&2
-fi
+relpath() {
+  python3 - "$1" "$2" <<'PY'
+import os, sys
+print(os.path.relpath(sys.argv[2], os.path.dirname(os.path.abspath(sys.argv[1]))))
+PY
+}
 
-# 3. Symlink every skill from openspec-store/skills/ to destination .opencode/skills
-#    Uses relative symlinks so they work when DEST is a sibling of STORE_ROOT.
-#    If a skill path already exists as a real directory/file (not a symlink),
-#    remove it first so the symlink replaces it cleanly.
-mkdir -p "$DEST/.opencode/skills" "$DEST/.claude/skills" "$DEST/.codex/skills"
-for skill in "$STORE_ROOT/skills"/*/; do
-  name="$(basename "$skill")"
-  for target_dir in "$DEST/.opencode/skills" "$DEST/.claude/skills" "$DEST/.codex/skills"; do
-    link="$target_dir/$name"
-    # Remove existing non-symlink (or wrong symlink) before creating
-    if [[ -L "$link" ]]; then
-      current="$(readlink "$link")"
-      if [[ "$current" == "../../../openspec-store/skills/$name" ]]; then
-        continue  # already correct
-      fi
-      rm "$link"
-    elif [[ -e "$link" ]]; then
-      rm -rf "$link"
+# Resolve store_ref: CLI arg > lock.json synced_at fallback > error
+resolve_store_ref() {
+  if [[ -n "$STORE_REF" ]]; then
+    echo "$STORE_REF"
+    return
+  fi
+  if command -v jq >/dev/null 2>&1 && [[ -f "$LOCK_FILE" ]]; then
+    local ref
+    ref="$(jq -r '.synced_at // empty' "$LOCK_FILE" 2>/dev/null || echo "")"
+    if [[ -n "$ref" && "$ref" != "null" ]]; then
+      echo "$ref"
+      return
     fi
-    ln -sfn "../../../openspec-store/skills/$name" "$link"
-  done
-  echo "symlinked skill: $name -> .opencode/skills, .claude/skills, .codex/skills"
-done
+  fi
+  err "store_ref not provided and lock.json has no synced_at. Pass a full 40-char SHA as the second argument."
+}
 
-# 4. Copy commands (read-only projection)
-mkdir -p "$DEST/.opencode/commands"
-cp -r "$STORE_ROOT/.opencode/commands/"* "$DEST/.opencode/commands/" 2>/dev/null || true
+STORE_REF="$(resolve_store_ref)"
 
-# 5. Copy schemas/openspec-flux
-mkdir -p "$DEST/openspec/schemas/openspec-flux"
-cp -r "$STORE_ROOT/schemas/openspec-flux/"* "$DEST/openspec/schemas/openspec-flux/" 2>/dev/null || true
-
-# 6. Install pre-commit guard (blocks projected-path edits unless OPENSPEC_SYNC=1)
-ln -sfn ../../.githooks/pre-commit "$DEST/.git/hooks/pre-commit"
-chmod +x "$DEST/.git/hooks/pre-commit"
-
-# 7. Install deps and verify (only if package.json exists)
-if [ -f "$DEST/package.json" ]; then
-  cd "$DEST"
-  npm install
-  npm test
-  bin/openspec --version || true
+# Validate SHA format (40 hex chars)
+if ! echo "$STORE_REF" | grep -E '^[0-9a-f]{40}$' >/dev/null; then
+  err "store_ref '$STORE_REF' is not a full 40-char SHA. No floating refs allowed."
 fi
 
-echo ""
-echo "Skills mapped: $(ls "$DEST/.opencode/skills" | tr '\n' ' ')"
-echo "Destination $DEST configured from openspec-store@$STORE_REF"
-echo "Start: cd $DEST && /opsx-flux-explorer"
+# ---------------------------------------------------------------------------
+# 1. Validate destination is a git repo
+# ---------------------------------------------------------------------------
+[ -d "$DEST/.git" ] || err "$DEST is not a git repo"
+
+DEST_ABS="$(cd "$DEST" && pwd)"
+log "Destination: $DEST_ABS"
+log "Store ref:   $STORE_REF"
+log "Store root:  $STORE_ROOT"
+
+# ---------------------------------------------------------------------------
+# 2. Create destination directory structure
+# ---------------------------------------------------------------------------
+mkdir -p "$DEST_ABS/.opencode/rules" \
+         "$DEST_ABS/.opencode/skills" \
+         "$DEST_ABS/.opencode/commands" \
+         "$DEST_ABS/openspec/schemas/openspec-flux" \
+         "$DEST_ABS/openspec/changes" \
+         "$DEST_ABS/openspec/changes/archive" \
+         "$DEST_ABS/openspec/specs" \
+         "$DEST_ABS/scripts" \
+         "$DEST_ABS/.githooks"
+
+log "Directory structure created."
+
+# ---------------------------------------------------------------------------
+# 3. Re-project rules (read-only symlink)
+# ---------------------------------------------------------------------------
+if [[ -d "$STORE_ROOT/rules" ]]; then
+  rm -rf "$DEST_ABS/.opencode/rules"
+  ln -s "$(relpath "$DEST_ABS/.opencode/rules" "$STORE_ROOT/rules")" "$DEST_ABS/.opencode/rules"
+  log "Projected rules/ -> .opencode/rules (symlink)"
+fi
+
+# ---------------------------------------------------------------------------
+# 4. Re-project skills (read-only symlinks)
+# ---------------------------------------------------------------------------
+if [[ -d "$STORE_ROOT/skills" ]]; then
+  for skill_dir in "$STORE_ROOT/skills"/*/; do
+    [[ -d "$skill_dir" ]] || continue
+    name="$(basename "$skill_dir")"
+    link="$DEST_ABS/.opencode/skills/$name"
+    if [[ -L "$link" ]]; then rm "$link"; fi
+    if [[ -e "$link" ]]; then rm -rf "$link"; fi
+    ln -s "$(relpath "$link" "$skill_dir")" "$link"
+  done
+  log "Projected skills/ -> .opencode/skills (symlinks)"
+fi
+
+# ---------------------------------------------------------------------------
+# 5. Re-project schemas/openspec-flux (read-only symlink)
+# ---------------------------------------------------------------------------
+if [[ -d "$STORE_ROOT/openspec/schemas/openspec-flux" ]]; then
+  rm -rf "$DEST_ABS/openspec/schemas/openspec-flux"
+  ln -s "$(relpath "$DEST_ABS/openspec/schemas/openspec-flux" "$STORE_ROOT/openspec/schemas/openspec-flux")" "$DEST_ABS/openspec/schemas/openspec-flux"
+  log "Projected openspec/schemas/openspec-flux -> openspec/schemas/openspec-flux (symlink)"
+fi
+
+# ---------------------------------------------------------------------------
+# 6. Copy commands (read-only files, not symlinked — commands are dest-local)
+# ---------------------------------------------------------------------------
+if [[ -d "$STORE_ROOT/.opencode/commands" ]]; then
+  cp -r "$STORE_ROOT/.opencode/commands/." "$DEST_ABS/.opencode/commands/" 2>/dev/null || true
+  log "Copied .opencode/commands/"
+fi
+
+# ---------------------------------------------------------------------------
+# 7. Write destination lock file (pinned store_ref)
+# ---------------------------------------------------------------------------
+cat > "$DEST_ABS/opencode-sync.lock.json" <<LOCK
+{
+  "version": 1,
+  "repo": "$(basename "$DEST_ABS")",
+  "plane": "execution",
+  "store_repo": "$(git -C "$STORE_ROOT" remote get-url origin 2>/dev/null || echo "")",
+  "store_ref": "$STORE_REF",
+  "store_url": "$(git -C "$STORE_ROOT" remote get-url origin 2>/dev/null || echo "")",
+  "artifacts_root": "artifacts/",
+  "projections": [
+    { "from": "openspec-store/rules", "to": ".opencode/rules", "read_only": true },
+    { "from": "openspec-store/skills", "to": ".opencode/skills", "read_only": true },
+    { "from": "openspec-store/openspec/schemas/openspec-flux", "to": "openspec/schemas/openspec-flux", "read_only": true }
+  ],
+  "integrity": {
+    "no_floating_refs": true,
+    "store_ref_is_sha": true,
+    "no_artifacts_in_store": true
+  }
+}
+LOCK
+log "Wrote opencode-sync.lock.json (store_ref=$STORE_REF)"
+
+# ---------------------------------------------------------------------------
+# 8. Copy sync.sh into destination so it can re-sync later
+# ---------------------------------------------------------------------------
+if [[ -f "$STORE_ROOT/scripts/sync.sh" ]]; then
+  cp "$STORE_ROOT/scripts/sync.sh" "$DEST_ABS/scripts/sync.sh"
+  chmod +x "$DEST_ABS/scripts/sync.sh"
+  log "Copied scripts/sync.sh (destination can run --check for drift)"
+fi
+
+# ---------------------------------------------------------------------------
+# 9. Install pre-commit guard (blocks projected-path edits unless OPENSPEC_SYNC=1)
+# ---------------------------------------------------------------------------
+if [[ -f "$STORE_ROOT/.githooks/pre-commit" ]]; then
+  ln -sfn "$(relpath "$DEST_ABS/.git/hooks/pre-commit" "$STORE_ROOT/.githooks/pre-commit")" "$DEST_ABS/.git/hooks/pre-commit" 2>/dev/null \
+    || cp "$STORE_ROOT/.githooks/pre-commit" "$DEST_ABS/.git/hooks/pre-commit"
+  chmod +x "$DEST_ABS/.git/hooks/pre-commit"
+  log "Installed pre-commit guard."
+else
+  warn "No .githooks/pre-commit found in store; skipping pre-commit install."
+fi
+
+# ---------------------------------------------------------------------------
+# 10. Create .habit-hooks/snooze.json = {} on destination
+# ---------------------------------------------------------------------------
+mkdir -p "$DEST_ABS/.habit-hooks"
+if [[ ! -f "$DEST_ABS/.habit-hooks/snooze.json" ]]; then
+  echo '{ }' > "$DEST_ABS/.habit-hooks/snooze.json"
+  log "Created .habit-hooks/snooze.json = {}"
+fi
+
+# ---------------------------------------------------------------------------
+# 11. Create starter AGENTS.md snippet for destination (optional reference)
+# ---------------------------------------------------------------------------
+if [[ ! -f "$DEST_ABS/AGENTS.md" ]]; then
+  cat > "$DEST_ABS/AGENTS.md" <<AGENTS
+# AGENTS.md — destination repo (replicated from openspec-store@$STORE_REF)
+
+## Source of truth
+All rules, skills, and schemas originate in openspec-store and are projected
+read-only into this repo via scripts/init-destination.sh. Never edit
+.opencode/, openspec/schemas/, or .opencode/ directly.
+
+## Projections (read-only)
+- .opencode/rules -> openspec-store/rules
+- .opencode/skills -> openspec-store/skills
+- openspec/schemas/openspec-flux -> openspec-store/openspec/schemas/openspec-flux
+
+## Store ref (pinned SHA)
+- store_ref: $STORE_REF
+- Re-sync: scripts/sync.sh --check
+
+## Change artifacts (live here, never in openspec-store)
+- Active:   openspec/changes/<change-id>/
+- Archived: openspec/changes/archive/<date>-<change-id>/
+- Specs:    openspec/specs/
+
+## Rules
+See .opencode/rules/core.md (projected from openspec-store/rules/core.md).
+AGENTS
+  log "Created AGENTS.md."
+fi
+
+log ""
+log "Destination $DEST_ABS configured from openspec-store@$STORE_REF"
+log "Next: cd $DEST_ABS && /openspec explore"

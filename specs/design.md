@@ -10,7 +10,7 @@ approved
 
 ## Implementation boundary
 
-The schema lives in `schemas/openspec-flux/schema.yaml` with templates in `schemas/openspec-flux/templates/`. Governance rules live in `rules/core.md`. Skills are synced at pinned SHAs via `manifest.yaml` and `lock.json`.
+The schema lives in `openspec/schemas/openspec-flux/schema.yaml` with templates in `openspec/schemas/openspec-flux/templates/`. Governance rules live in `rules/core.md`. Skills are synced at pinned SHAs via `manifest.yaml` and `lock.json`.
 
 ## Technical Approach
 
@@ -53,11 +53,11 @@ The openspec-flux schema is a YAML file defining five stages (proposal, specs, d
 
 ## File Changes
 
-- `schemas/openspec-flux/schema.yaml` (new) — openspec-flux stage schema
-- `schemas/openspec-flux/templates/proposal.md` (new) — proposal template
-- `schemas/openspec-flux/templates/spec.md` (new) — spec template
-- `schemas/openspec-flux/templates/design.md` (new) — design template
-- `schemas/openspec-flux/templates/tasks.md` (new) — tasks template
+- `openspec/schemas/openspec-flux/schema.yaml` (new) — openspec-flux stage schema
+- `openspec/schemas/openspec-flux/templates/proposal.md` (new) — proposal template
+- `openspec/schemas/openspec-flux/templates/spec.md` (new) — spec template
+- `openspec/schemas/openspec-flux/templates/design.md` (new) — design template
+- `openspec/schemas/openspec-flux/templates/tasks.md` (new) — tasks template
 - `rules/core.md` (new) — governance rules (minimal slices, TDD, mutation testing, habit-hooks, budgets, lazy gating, no projected-path edits)
 
 ## Risks, Migration & Rollback

@@ -1,0 +1,52 @@
+#!/usr/bin/env bash
+#
+# .githooks/pre-commit — blocks edits to projected paths unless OPENSPEC_SYNC=1.
+#
+# Projected paths (read-only, sourced from openspec-store):
+#   .opencode/rules   -> openspec-store/rules
+#   .opencode/skills  -> openspec-store/skills
+#   openspec/schemas/openspec-flux -> openspec-store/openspec/schemas/openspec-flux
+#
+# All edits to rules/skills/schemas happen in openspec-store and are promoted
+# via scripts/promote.sh -> PR -> merge -> re-sync.
+#
+# Usage:
+#   OPENSPEC_SYNC=1 git commit ...   # allow projected-path edits (sync only)
+#   git commit ...                   # blocks projected-path edits
+#
+set -euo pipefail
+
+if [[ "${OPENSPEC_SYNC:-0}" == "1" ]]; then
+  exit 0
+fi
+
+PROJECTED_PATHS=(
+  ".opencode/rules"
+  ".opencode/skills"
+  "openspec/schemas"
+)
+
+# Resolve repo root
+REPO_ROOT="$(git rev-parse --show-toplevel)"
+
+# Get staged files
+STAGED="$(git diff --cached --name-only --diff-filter=ACM)"
+
+fail=0
+while IFS= read -r file; do
+  [[ -z "$file" ]] && continue
+  for p in "${PROJECTED_PATHS[@]}"; do
+    if [[ "$file" == "$p"* ]] || [[ "$file" == "$p" ]]; then
+      echo "error: pre-commit blocked edit to projected path: $file" >&2
+      echo "       Projected paths are read-only. Edit in openspec-store and promote," >&2
+      echo "       or retry with OPENSPEC_SYNC=1 for sync operations." >&2
+      fail=1
+    fi
+  done
+done <<< "$STAGED"
+
+if [[ "$fail" -ne 0 ]]; then
+  exit 1
+fi
+
+exit 0

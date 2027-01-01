@@ -14,11 +14,11 @@ The control plane and execution plane lack a shared, machine-readable schema def
 
 ## Proposed change
 
-Add `schemas/openspec-flux/schema.yaml` defining stages, artifacts, budgets, required/optional skills per stage, entry/exit guards, mutation testing scope, lazy skill gating, coaching, and projection rules. Add `schemas/openspec-flux/templates/` with proposal.md, spec.md, design.md, tasks.md templates. Add `rules/core.md` with governance rules.
+Add `openspec/schemas/openspec-flux/schema.yaml` defining stages, artifacts, budgets, required/optional skills per stage, entry/exit guards, mutation testing scope, lazy skill gating, coaching, and projection rules. Add `openspec/schemas/openspec-flux/templates/` with proposal.md, spec.md, design.md, tasks.md templates. Add `rules/core.md` with governance rules.
 
 ## Scope (in / out)
 
-- In: `schemas/openspec-flux/schema.yaml`, `schemas/openspec-flux/templates/`, `rules/core.md`.
+- In: `openspec/schemas/openspec-flux/schema.yaml`, `openspec/schemas/openspec-flux/templates/`, `rules/core.md`.
 - Out: application code, runtime implementation, CI workflow details.
 
 ## Budgets

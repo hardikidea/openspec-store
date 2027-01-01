@@ -1,0 +1,6 @@
+# openspec-store — OpenSpec store identity file.
+# Required by `openspec store setup` and `openspec store register`.
+# The store's name is committed here; the remote is its git URL.
+
+name: openspec-store
+remote: git@github.com:hardikidea/openspec-store.git

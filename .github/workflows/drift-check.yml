@@ -49,3 +49,21 @@ jobs:
                   sys.exit(1)
           print(f"OK: all {len(lock['lock'])} skill refs are pinned 40-char SHAs")
           PY
+
+      - name: Verify store structure integrity
+        run: |
+          for item in .openspec-store/store.yaml openspec/config.yaml \
+                      openspec/schemas/openspec-flux/schema.yaml openspec/specs \
+                      openspec/changes openspec/changes/archive; do
+            if [[ ! -e "$item" ]]; then
+              echo "error: missing store structure item: $item" >&2
+              exit 1
+            fi
+            echo "OK: store structure present: $item"
+          done
+
+      - name: Run openspec validate --all --strict
+        run: |
+          chmod +x bin/openspec scripts/openspec-validate.sh
+          ./scripts/openspec-validate.sh --all --strict
+

@@ -45,10 +45,24 @@ This keeps memory lightweight for the next change while preserving a record of w
 - rules/ — governance (rules/core.md): minimal vertical slices, TDD, mutation testing on design.md targets only, habit-hooks first, no unapproved snoozes, strict budgets (proposal.md < 150 lines, design.md < 250 lines), lazy skill gating, no edits in projected paths.
 - skills/ — synced upstream skills at pinned SHAs (manifest.yaml, lock.json).
 - specs/ — canonical proposal/spec/design artifacts.
-- schemas/openspec-flux/ — schema + templates.
+- openspec/schemas/openspec-flux/ — schema + templates.
 - scripts/sync.sh — bump upstream SHAs + validate SKILL.md fixtures.
 - Determinism: every ref is a full 40-char SHA. No floating refs (branches/tags/HEAD). No artifacts/ directory.
 - All changes to rules/skills/schemas originate here, then promote via opsx-sample-store-repo/scripts/promote.sh → PR → merge → re-sync.
+
+### Store-only mode
+
+openspec-store runs in store-only mode: `openspec/config.yaml` declares
+`schema: openspec-flux` and `store: openspec-store`. The `lifecycle:` block
+defines actions for the six built-in hooks (change.create/apply/archive ×
+before/completed) in `auto` or `suggest` mode. The `openspec` CLI (bin/openspec)
+provides the documented subcommands (init, new change, validate, archive,
+status, show, instructions, doctor, context, store, lifecycle actions, list,
+view, templates, preset, config, workset, schemas, schema). Projected paths
+(.opencode/rules, .opencode/skills, openspec/schemas/openspec-flux) are read-only
+and guarded by .githooks/pre-commit unless OPENSPEC_SYNC=1.
+.habit-hooks/snooze.json is {} on main.
+
 
 ## Token discipline
 

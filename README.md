@@ -3,7 +3,7 @@
 Canonical control plane for the hub-and-spoke OpenSpec workspace. This repo holds
 the rules, synced upstream skills, canonical specs, the OpenSpec schema, and the
 sync/promotion scripts. The execution plane (`app-repo`) projects `rules/`,
-`skills/`, and `schemas/openspec-flux/` from here as read-only.
+`skills/`, and `openspec/schemas/openspec-flux/` from here as read-only.
 
 ---
 
@@ -28,14 +28,20 @@ sync/promotion scripts. The execution plane (`app-repo`) projects `rules/`,
 
 ```
 openspec-store/
-├── rules/                 # governance rules (core.md)
-├── skills/                # synced upstream skills (pinned SHAs)
-├── specs/                 # canonical proposal/spec/design artifacts
-├── schemas/openspec-flux/ # schema + templates
-├── scripts/               # sync.sh, check-links.sh, init-destination.sh
-├── manifest.yaml          # human-readable upstream manifest
-├── lock.json              # deterministic pinned SHAs (no floating refs)
-└── SETUP.md               # step-by-step setup and usage
+├── .openspec-store/          # store identity (store.yaml)
+├── bin/openspec              # OpenSpec CLI entry point
+├── openspec/                 # OpenSpec store config (store-only mode)
+│   ├── config.yaml           # schema: openspec-flux, store: openspec-store
+│   ├── schemas/openspec-flux/# schema + templates (read-only projection)
+│   ├── specs/                # main specs source of truth
+│   ├── changes/              # active (in-progress) changes
+│   └── changes/archive/      # archived changes
+├── rules/                    # governance rules (core.md)
+├── skills/                   # synced upstream skills (pinned SHAs)
+├── scripts/                  # sync.sh, check-links.sh, init-destination.sh
+├── manifest.yaml             # human-readable upstream manifest
+├── lock.json                 # deterministic pinned SHAs (no floating refs)
+└── SETUP.md                  # step-by-step setup and usage
 ```
 
 ---
@@ -68,7 +74,7 @@ in this control plane.
 ## 🛠️ Locally maintained skills (not upstream-synced)
 
 The `skills/import/` directory contains locally maintained skill packs referenced
-by `rules/core.md` and `schemas/openspec-flux/schema.yaml`. They are part of
+by `rules/core.md` and `openspec/schemas/openspec-flux/schema.yaml`. They are part of
 openspec-store itself, not synced from upstream, so they are not in
 `manifest.yaml` or `lock.json`.
 
