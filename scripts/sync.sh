@@ -5,17 +5,21 @@
 # Control Plane sync script.
 #
 # Usage:
-#   scripts/sync.sh [--bump SKILL] [--check] [--fix]
+#   scripts/sync.sh [--bump SKILL] [--check] [--fix] [--force]
 #
 #   (no args)   Re-project/copy upstream skills at pinned SHAs from lock.json
 #               into skills/<name>/, strip .git, validate SKILL.md frontmatter
 #               and relative links.
 #   --bump SKILL   Bump the pinned SHA for SKILL to latest HEAD of its upstream
 #                  repo and rewrite manifest.yaml + lock.json.
+#                  If SKILL already matches upstream HEAD, reports "up to date"
+#                  unless --force is also given.
+#   --bump        (no SKILL) Bump all skills that have drifted from upstream.
 #   --check      Idempotent verification mode: exit non-zero if any SKILL.md
 #                lacks valid YAML frontmatter (name:, description:) or contains
 #                a broken relative link. Fails on invalid fixtures.
 #   --fix        Best-effort repair of common frontmatter issues (dry-run safe).
+#   --force      With --bump: re-sync even if SHA already matches upstream HEAD.
 #
 set -euo pipefail
 
@@ -28,12 +32,21 @@ SKILLS_DIR="$STORE_ROOT/skills"
 MODE="sync"
 BUMP_SKILL=""
 FIX=0
+FORCE=0
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
-    --bump) BUMP_SKILL="${2:-}"; MODE="bump"; shift 2 ;;
+    --bump)
+      MODE="bump"
+      if [[ -n "${2:-}" ]] && [[ "$2" != --* ]]; then
+        BUMP_SKILL="$2"; shift 2
+      else
+        BUMP_SKILL=""; shift 1
+      fi
+      ;;
     --check) MODE="check" ; shift ;;
     --fix)   FIX=1        ; shift ;;
+    --force) FORCE=1      ; shift ;;
     -h|--help)
       sed -n '2,20p' "$SCRIPT_DIR/sync.sh"; exit 0 ;;
     *) echo "unknown arg: $1" >&2; exit 2 ;;
@@ -135,39 +148,80 @@ PY
 # Modes
 # ---------------------------------------------------------------------------
 if [[ "$MODE" == "bump" ]]; then
-  if [[ -z "$BUMP_SKILL" ]]; then
-    echo "error: --bump requires a skill name" >&2; exit 2
-  fi
   if ! command -v jq >/dev/null 2>&1; then
     echo "error: jq is required for --bump" >&2; exit 1
   fi
-  ENTRY="$(jq -r ".lock.\"$BUMP_SKILL\"" "$LOCK_FILE")"
-  if [[ "$ENTRY" == "null" || -z "$ENTRY" ]]; then
-    echo "error: skill '$BUMP_SKILL' not in lock.json" >&2; exit 2
-  fi
-  REPO="$(jq -r ".lock.\"$BUMP_SKILL\".repo" "$LOCK_FILE")"
-  NEW_SHA="$(sha_of "$REPO" "")"
-  if [[ -z "$NEW_SHA" ]]; then
-    echo "error: could not resolve HEAD for $REPO" >&2; exit 1
-  fi
-  jq ".lock.\"$BUMP_SKILL\".ref = \"$NEW_SHA\"" "$LOCK_FILE" > "$LOCK_FILE.tmp" && mv "$LOCK_FILE.tmp" "$LOCK_FILE"
-  # bump manifest too
-  python3 - "$MANIFEST_FILE" "$BUMP_SKILL" "$NEW_SHA" <<'PY'
+
+  bump_one() {
+    local skill="$1"
+    local entry repo current_ref new_sha info name ref src tgt
+    entry="$(jq -r ".lock.\"$skill\"" "$LOCK_FILE")"
+    if [[ "$entry" == "null" || -z "$entry" ]]; then
+      echo "error: skill '$skill' not in lock.json" >&2; return 2
+    fi
+    repo="$(jq -r ".lock.\"$skill\".repo" "$LOCK_FILE")"
+    current_ref="$(jq -r ".lock.\"$skill\".ref" "$LOCK_FILE")"
+    new_sha="$(sha_of "$repo" "")"
+    if [[ -z "$new_sha" ]]; then
+      echo "error: could not resolve HEAD for $repo" >&2; return 1
+    fi
+    if [[ "$current_ref" == "$new_sha" ]]; then
+      if [[ "$FORCE" -eq 1 ]]; then
+        echo "warn: $skill already at $new_sha; --force re-syncing anyway"
+      else
+        echo "OK: $skill already at $new_sha (up to date)"
+        return 0
+      fi
+    fi
+    jq ".lock.\"$skill\".ref = \"$new_sha\"" "$LOCK_FILE" > "$LOCK_FILE.tmp" && mv "$LOCK_FILE.tmp" "$LOCK_FILE"
+    # bump manifest too
+    python3 - "$MANIFEST_FILE" "$skill" "$new_sha" <<'PY'
 import sys, re
 path, skill, new_sha = sys.argv[1], sys.argv[2], sys.argv[3]
 text = open(path, encoding="utf-8").read()
 text = re.sub(rf"(  - name: {re.escape(skill)}\n(?:.{0,120}?\n)??    ref: )[0-9a-f]{{40}}", rf"\g<1>{new_sha}", text, count=1)
 open(path, "w", encoding="utf-8").write(text)
 PY
-  echo "bumped $BUMP_SKILL to $NEW_SHA"
-  # re-sync that skill at new sha
-  INFO="$(jq -c ".lock.\"$BUMP_SKILL\"" "$LOCK_FILE")"
-  NAME="$BUMP_SKILL"; REPO="$(echo "$INFO" | jq -r .repo)"
-  REF="$(echo "$INFO" | jq -r .ref)"
-  SRC="$(echo "$INFO" | jq -r 'if .source_path | type == "array" then .source_path | join(",") else .source_path end')"
-  TGT="$(echo "$INFO" | jq -r .target_path)"
-  copy_skill "$NAME" "$REPO" "$REF" "$SRC" "$TGT"
-  exit 0
+    if [[ "$current_ref" == "$new_sha" ]]; then
+      echo "re-synced $skill @$new_sha (--force)"
+    else
+      echo "bumped $skill $current_ref -> $new_sha"
+    fi
+    # re-sync that skill at new sha
+    info="$(jq -c ".lock.\"$skill\"" "$LOCK_FILE")"
+    name="$skill"; repo="$(echo "$info" | jq -r .repo)"
+    ref="$(echo "$info" | jq -r .ref)"
+    src="$(echo "$info" | jq -r 'if .source_path | type == "array" then .source_path | join(",") else .source_path end')"
+    tgt="$(echo "$info" | jq -r .target_path)"
+    copy_skill "$name" "$repo" "$ref" "$src" "$tgt"
+    return 0
+  }
+
+  if [[ -z "$BUMP_SKILL" ]]; then
+    # --bump with no skill: bump all skills that have drifted (or all with --force)
+    any_fail=0
+    while IFS=$'\t' read -r name repo ref src tgt; do
+      new_sha="$(sha_of "$repo" "")"
+      if [[ -z "$new_sha" ]]; then
+        echo "warn: could not resolve HEAD for $repo ($name)" >&2
+        continue
+      fi
+      if [[ "$ref" != "$new_sha" ]] || [[ "$FORCE" -eq 1 ]]; then
+        bump_one "$name" || any_fail=1
+      fi
+    done < <(jq -r '.lock | to_entries[] | "\(.key)\t\(.value.repo)\t\(.value.ref)\t\(.value.source_path | if type == "array" then join(",") else . end)\t\(.value.target_path)"' "$LOCK_FILE")
+    if [[ "$any_fail" -eq 1 ]]; then
+      echo "FAIL: one or more skills failed to bump" >&2; exit 1
+    fi
+    if [[ "$FORCE" -eq 0 ]]; then
+      echo "OK: all skills up to date"
+    else
+      echo "OK: --force re-sync complete"
+    fi
+    exit 0
+  fi
+
+  bump_one "$BUMP_SKILL" || exit $?
 fi
 
 # sync / check: read lock.json and (re)project skills
