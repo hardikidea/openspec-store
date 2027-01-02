@@ -173,7 +173,7 @@ Every change is broken into task groups, each its own green commit:
 - Each task group contains related functionality that can be independently
   deployed and reviewed. A task group need not be releasable.
 - Each task is its own green commit. Never split red and green into separate
-  tasks/commits.
+  tasks/commits. Never batch multiple tasks into one commit.
 - One pre-apply commit may bundle all stage artifacts (proposal.md, spec.md,
   design.md, tasks.md, change.json) created during propose/spec/design into a
   single commit before apply begins. This is not a green commit — it contains
@@ -181,9 +181,33 @@ Every change is broken into task groups, each its own green commit:
   commit as above.
 - When a task group must be live in production before the next one is built,
   end it with a deploy gate task: `- [ ] N.M Deploy gate: a human integrates
-  and deploys Task Group N. Do not start Task Group N+1.`
+  and deploys Task Group N. Do not start Task Group N+1.` The agent must STOP
+  at the deploy gate and wait for human confirmation before starting the next
+  task group.
 - The plan ends with a validation task group: either a manual check by a human
   or something the agent can run.
+
+### Execution-plane safeguards (opsx-sample-store-repo)
+
+These safeguards apply to the `opsx-flux-apply` agent operating in the
+execution plane (`opsx-sample-store-repo`):
+
+- At the start of every session, read `memory/active-context.md` and
+  `memory/tasks.md` to restore context. Never re-explain what's already there.
+- Commit each green task immediately before starting the next task: one task =
+  one green commit.
+- At every deploy gate, pause and wait for human sign-off. Do not auto-advance
+  to the next task group.
+- Never self-announce the final handoff (e.g. "Apply complete. Type
+  /opsx-flux-archive"). Stop after the final `git commit` and wait for the
+  human to invoke the next command.
+- Update `memory/tasks.md` incrementally as each task's green commit lands;
+  mark deploy gates as "awaiting human deploy".
+
+This rule is projected/applied in the execution plane at
+`opsx-sample-store-repo/AGENTS.md`; the source of truth is this file in
+`openspec-store/rules/core.md`. Changes are promoted via
+`scripts/promote.sh` → PR → merge → re-sync.
 
 ## 14. Change artifact placement
 
